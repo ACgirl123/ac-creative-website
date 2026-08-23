@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AC Creative | Always Creating</title>
+
+
+    <style>
+
+        /* =========================================
+           RESET
+        ========================================= */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #080808;
+            color: #f5f5f5;
+            font-family: Arial, Helvetica, sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+
+        /* =========================================
+           SHINY GOLD HEADINGS
+        ========================================= */
+
+        .metallic {
+            background: linear-gradient(
+                135deg,
+                #8f6505 0%,
+                #c99716 18%,
+                #ffe89a 38%,
+                #fff4bd 50%,
+                #d4af37 65%,
+                #a87808 82%,
+                #f5d76e 100%
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+
+            font-weight: 700;
+        }
+
+
+        /* =========================================
+           MODERN METALLIC BACKGROUND
+        ========================================= */
+
+        body::before {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -2;
+
+            background:
+
+                /* Large diagonal metallic panel */
+                linear-gradient(
+                    135deg,
+                    transparent 0%,
+                    transparent 22%,
+                    rgba(54, 57, 60, 0.72) 22.2%,
+                    rgba(29, 31, 33, 0.9) 38%,
+                    transparent 38.2%
+                ),
+
+                /* Upper gold edge */
+                linear-gradient(
+                    135deg,
+                    transparent 0%,
+                    transparent 22%,
+                    rgba(212, 175, 55, 0.20) 22.15%,
+                    rgba(212, 175, 55, 0.04) 22.5%,
+                    transparent 23%
+                ),
+
+                /* Large opposite panel */
+                linear-gradient(
+                    315deg,
+                    transparent 0%,
+                    transparent 46%,
+                    rgba(45, 48, 51, 0.75) 46.2%,
+                    rgba(19, 20, 22, 0.95) 62%,
+                    transparent 62.2%
+                ),
+
+                /* Silver recessed edge */
+                linear-gradient(
+                    315deg,
+                    transparent 0%,
+                    transparent 46%,
+                    rgba(192, 192, 192, 0.16) 46.15%,
+                    rgba(192, 192, 192, 0.025) 46.5%,
+                    transparent 47%
+                ),
+
+                /* Lower diagonal panel */
+                linear-gradient(
+                    155deg,
+                    transparent 0%,
+                    transparent 67%,
+                    rgba(39, 42, 45, 0.78) 67.2%,
+                    rgba(18, 19, 21, 0.95) 81%,
+                    transparent 81.2%
+                ),
+
+                /* Base charcoal */
+                linear-gradient(
+                    180deg,
+                    #151719 0%,
+                    #0b0c0e 48%,
+                    #101214 100%
+                );
+        }
+
+
+        body::after {
+            content: "";
+
+            position: fixed;
+
+            inset: 0;
+
+            pointer-events: none;
+
+            z-index: -1;
+
+            background:
+
+                /* Fine metallic light */
+                linear-gradient(
+                    120deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.045) 20%,
+                    transparent 38%
+                ),
+
+                /* Gold light accent */
+                linear-gradient(
+                    300deg,
+                    transparent 0%,
+                    transparent 45%,
+                    rgba(212, 175, 55, 0.08) 45.2%,
+                    rgba(212, 175, 55, 0.015) 53%,
+                    transparent 53.2%
+                ),
+
+                /* Subtle vertical metallic gradient */
+                linear-gradient(
+                    90deg,
+                    rgba(255, 255, 255, 0.015),
+                    transparent 35%,
+                    rgba(255, 255, 255, 0.025) 70%,
+                    transparent
+                );
+
+            box-shadow:
+                inset 0 0 140px rgba(0, 0, 0, 0.8);
+        }
+
+
+        /* =========================================
+           HEADINGS — SHINY GOLD ONLY
+        ========================================= */
+
+        h1,
+        h2,
+        h3,
+        .section-title,
+        .contact-title,
+        .metallic {
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+
+            font-weight: 700;
+
+            background: linear-gradient(
+                135deg,
+                #8f6505 0%,
+                #c99716 18%,
+                #ffe89a 38%,
+                #fff4bd 50%,
+                #d4af37 65%,
+                #a87808 82%,
+                #f5d76e 100%
+            );
+
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+
+            background-clip: text;
+        }
+
+
+        /* =========================================
+           NAVIGATION
+        ========================================= */
+
+        nav {
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            background: rgba(8, 8, 8, 0.94);
+
+            backdrop-filter: blur(10px);
+
+            border-bottom: 1px solid rgba(192, 192, 192, 0.25);
+
+            padding: 18px 8%;
+
+            text-align: center;
+        }
+
+
+        nav a {
+            color: #eeeeee;
+
+            text-decoration: none;
+
+            margin: 0 18px;
+
+            font-size: 15px;
+
+            transition: 0.3s;
+        }
+
+
+        nav a:hover {
+            color: #d4af37;
+        }
+
+
+        /* =========================================
+           HERO
+        ========================================= */
+
+        .hero {
+            min-height: 72vh;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            text-align: center;
+
+            padding: 65px 20px;
+
+            position: relative;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(18, 20, 22, 0.94),
+                    rgba(8, 9, 10, 0.82)
+                );
+
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+            content: "";
+
+            position: absolute;
+
+            width: 420px;
+            height: 420px;
+
+            right: -180px;
+            top: 15%;
+
+            border: 1px solid rgba(212, 175, 55, 0.22);
+
+            border-radius: 50%;
+
+            transform: rotate(25deg);
+
+            box-shadow:
+                0 0 0 25px rgba(212, 175, 55, 0.025),
+                0 0 0 60px rgba(192, 192, 192, 0.015);
+        }
+
+
+        .hero::after {
+            content: "";
+
+            position: absolute;
+
+            width: 220px;
+            height: 220px;
+
+            left: -100px;
+            bottom: 10%;
+
+            border: 1px solid rgba(192, 192, 192, 0.14);
+
+            transform: rotate(45deg);
+        }
+
+
+        .hero-content {
+            max-width: 850px;
+
+            position: relative;
+
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           LOGO
+        ========================================= */
+
+        .logo {
+            width: 235px;
+
+            max-width: 78%;
+
+            display: block;
+
+            margin: 0 auto 18px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 0 35px rgba(212, 175, 55, 0.25);
+        }
+
+
+        .hero h1 {
+            display: none;
+        }
+
+
+        .hero h2 {
+            font-size: 34px;
+
+            font-weight: 700;
+
+            letter-spacing: 1px;
+
+            margin-bottom: 16px;
+        }
+
+
+        .hero p {
+            max-width: 650px;
+
+            margin: 0 auto 28px;
+
+            color: #cccccc;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================================
+           BUTTON
+        ========================================= */
+
+        .button {
+            display: inline-block;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #a77b12,
+                    #f4d76d,
+                    #ffffff,
+                    #d4af37
+                );
+
+            color: #080808;
+
+            padding: 14px 30px;
+
+            border-radius: 30px;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            transition: 0.3s;
+
+            box-shadow:
+                0 5px 20px rgba(212, 175, 55, 0.12);
+        }
+
+
+        .button:hover {
+            transform: translateY(-4px);
+
+            box-shadow:
+                0 10px 30px rgba(212, 175, 55, 0.25);
+        }
+
+
+        /* =========================================
+           SECTIONS
+        ========================================= */
+
+        section {
+            padding: 55px 8%;
+
+            position: relative;
+        }
+
+
+        .section-title {
+            text-align: center;
+
+            font-size: 36px;
+
+            margin-bottom: 14px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+        }
+
+
+        .section-intro {
+            text-align: center;
+
+            max-width: 700px;
+
+            margin: 0 auto 35px;
+
+            color: #bdbdbd;
+        }
+
+
+        /* =========================================
+           ABOUT
+        ========================================= */
+
+        .about {
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(13, 13, 13, 0.88),
+                    rgba(17, 17, 17, 0.82)
+                );
+        }
+
+
+        .about-box {
+            max-width: 850px;
+
+            margin: auto;
+
+            text-align: center;
+
+            background: rgba(20, 20, 20, 0.88);
+
+            border: 1px solid #c0c0c0;
+
+            border-radius: 20px;
+
+            padding: 32px;
+
+            box-shadow:
+                0 0 35px rgba(192, 192, 192, 0.04);
+        }
+
+
+        .about-box p {
+            color: #dddddd;
+
+            margin-bottom: 12px;
+        }
+
+
+        .about-box p:last-child {
+            margin-bottom: 0;
+        }
+
+
+        /* =========================================
+           SERVICES
+        ========================================= */
+
+        .services-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 1050px;
+
+            margin: auto;
+        }
+
+
+        .service-card {
+            background:
+                linear-gradient(
+                    145deg,
+                    rgba(24, 24, 24, 0.95),
+                    rgba(16, 16, 16, 0.95)
+                );
+
+            border: 1px solid #353535;
+
+            border-radius: 18px;
+
+            padding: 28px 25px;
+
+            text-align: center;
+
+            position: relative;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+        }
+
+
+        .service-card::before {
+            content: "";
+
+            position: absolute;
+
+            top: 0;
+            left: 12%;
+            right: 12%;
+
+            height: 1px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    transparent,
+                    #d4af37,
+                    #ffffff,
+                    #d4af37,
+                    transparent
+                );
+        }
+
+
+        .service-card::after {
+            content: "";
+
+            position: absolute;
+
+            width: 100px;
+            height: 100px;
+
+            right: -55px;
+            bottom: -55px;
+
+            border: 1px solid rgba(212, 175, 55, 0.12);
+
+            border-radius: 50%;
+        }
+
+
+        .service-card:hover {
+            transform: translateY(-6px);
+
+            border-color: #d4af37;
+
+            box-shadow:
+                0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+
+        .service-card h3 {
+            font-size: 21px;
+
+            margin-bottom: 10px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+        }
+
+
+        .service-card p {
+            color: #bdbdbd;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           CREATIVE PROJECTS
+        ========================================= */
+
+        .creative {
+            background:
+                linear-gradient(
+                    180deg,
+                    rgba(17, 17, 17, 0.88),
+                    rgba(10, 10, 10, 0.9)
+                );
+        }
+
+
+        .creative-note {
+            max-width: 760px;
+
+            margin: 0 auto 35px;
+
+            text-align: center;
+
+            color: #d2d2d2;
+
+            font-size: 17px;
+        }
+
+
+        /* =========================================
+           PROJECT CARDS
+        ========================================= */
+
+        .projects-grid {
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 25px;
+
+            max-width: 1100px;
+
+            margin: auto;
+        }
+
+
+        .project-card {
+            background: #161616;
+
+            border: 1px solid #333333;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            transition: 0.3s;
+
+            position: relative;
+        }
+
+
+        .project-card:hover {
+            transform: translateY(-7px);
+
+            border-color: #d4af37;
+
+            box-shadow:
+                0 15px 35px rgba(0, 0, 0, 0.45);
+        }
+
+
+        /* =========================================
+           PROJECT IMAGE GALLERY
+        ========================================= */
+
+        .project-images {
+            display: grid;
+
+            grid-template-columns: repeat(2, 1fr);
+
+            gap: 3px;
+
+            background: #090909;
+        }
+
+
+        .project-images.single-column {
+            grid-template-columns: 1fr;
+        }
+
+
+        .project-images img {
+            width: 100%;
+
+            height: 180px;
+
+            object-fit: cover;
+
+            display: block;
+
+            transition: 0.3s;
+        }
+
+
+        .project-images img:hover {
+            transform: scale(1.03);
+        }
+
+
+        .project-info {
+            padding: 20px;
+        }
+
+
+        .project-info h3 {
+            font-size: 21px;
+
+            margin-bottom: 7px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+        }
+
+
+        .project-info p {
+            color: #bdbdbd;
+
+            font-size: 14px;
+        }
+
+
+        /* =========================================
+           CONTACT
+        ========================================= */
+
+        .contact {
+            text-align: center;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    rgba(8, 8, 8, 0.96) 0%,
+                    rgba(21, 23, 25, 0.92) 28%,
+                    rgba(11, 12, 13, 0.96) 55%,
+                    rgba(27, 29, 31, 0.92) 100%
+                );
+        }
+
+
+        .contact-title {
+            font-size: 40px;
+
+            margin-bottom: 12px;
+
+            letter-spacing: 1px;
+
+            font-family:
+                "Arial Rounded MT Bold",
+                "Trebuchet MS",
+                Arial,
+                sans-serif;
+        }
+
+
+        .contact-box {
+            max-width: 700px;
+
+            margin: auto;
+
+            background:
+                linear-gradient(
+                    145deg,
+                    #171717,
+                    #101010
+                );
+
+            border: 1px solid #c0c0c0;
+
+            border-radius: 20px;
+
+            padding: 35px;
+
+            position: relative;
+
+            box-shadow:
+                0 0 35px rgba(212, 175, 55, 0.05);
+        }
+
+
+        .contact-box::before,
+        .contact-box::after {
+            position: absolute;
+
+            font-size: 20px;
+        }
+
+
+        .contact-box::before {
+            content: "✦";
+
+            top: 14px;
+            left: 20px;
+
+            color: #d4af37;
+        }
+
+
+        .contact-box::after {
+            content: "✦";
+
+            bottom: 14px;
+            right: 20px;
+
+            color: #c0c0c0;
+        }
+
+
+        .contact-box p {
+            color: #cccccc;
+
+            margin-bottom: 18px;
+
+            font-size: 16px;
+        }
+
+
+        .email {
+            color: #d4af37;
+
+            font-weight: bold;
+
+            text-decoration: none;
+
+            font-size: 18px;
+        }
+
+
+        .email:hover {
+            color: #ffffff;
+        }
+
+
+        /* =========================================
+           FOOTER
+        ========================================= */
+
+        footer {
+            text-align: center;
+
+            padding: 22px;
+
+            border-top: 1px solid #333333;
+
+            color: #777777;
+
+            font-size: 13px;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 800px) {
+
+            nav {
+                padding: 15px 5px;
+            }
+
+
+            nav a {
+                margin: 0 6px;
+
+                font-size: 13px;
+            }
+
+
+            .hero {
+                min-height: 68vh;
+
+                padding: 60px 20px;
+            }
+
+
+            .logo {
+                width: 225px;
+            }
+
+
+            .hero h2 {
+                font-size: 28px;
+            }
+
+
+            section {
+                padding: 50px 5%;
+            }
+
+
+            .section-title {
+                font-size: 30px;
+            }
+
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+
+
+            .project-images img {
+                height: 190px;
+            }
+
+        }
+
+
+        @media (max-width: 500px) {
+
+            .project-images {
+                grid-template-columns: 1fr;
+            }
+
+
+            .project-images img {
+                height: 240px;
+            }
+
+
+            .contact-title {
+                font-size: 31px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================
+         NAVIGATION
+    ====================================== -->
+
+    <nav>
+
+        <a href="#home">Home</a>
+
+        <a href="#about">About</a>
+
+        <a href="#services">Services</a>
+
+        <a href="#creative">My Work</a>
+
+        <a href="#contact">Contact</a>
+
+    </nav>
+
+
+
+    <!-- =====================================
+         HOME
+    ====================================== -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-content">
+
+
+            <img
+                src="images/Always creating logo.jpeg"
+                alt="Always Creating Logo"
+                class="logo"
+            >
+
+
+            <h2 class="metallic">
+                Always Creating
+            </h2>
+
+
+            <p>
+                Creative ideas. Bold designs.
+                Endless possibilities.
+            </p>
+
+
+            <a
+                href="#creative"
+                class="button"
+            >
+                View My Work
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         ABOUT
+    ====================================== -->
+
+    <section
+        class="about"
+        id="about"
+    >
+
+
+        <h2 class="section-title metallic">
+            About AC Creative
+        </h2>
+
+
+        <div class="about-box">
+
+            <p>
+                AC Creative is all about turning ideas into
+                something useful, visually appealing and memorable.
+            </p>
+
+
+            <p>
+                From professional designs and digital content
+                to fun and completely random creative projects,
+                there's always something being created.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         WHAT I CAN CREATE
+    ====================================== -->
+
+    <section id="services">
+
+
+        <h2 class="section-title metallic">
+            What I Can Create
+        </h2>
+
+
+        <p class="section-intro">
+            Creative solutions for business, marketing
+            and everything in between.
+        </p>
+
+
+        <div class="services-grid">
+
+
+            <!-- OFFICE & BUSINESS -->
+
+            <div class="service-card">
+
+                <h3 class="metallic">
+                    Office & Business
+                </h3>
+
+                <p>
+                    Professional business cards, documents,
+                    presentations, layouts and office designs
+                    that keep things polished and practical.
+                </p>
+
+            </div>
+
+
+            <!-- MARKETING -->
+
+            <div class="service-card">
+
+                <h3 class="metallic">
+                    Marketing
+                </h3>
+
+                <p>
+                    Promotional graphics, advertisements and
+                    visual concepts designed to catch attention
+                    and communicate the message.
+                </p>
+
+            </div>
+
+
+            <!-- CREATIVE PROJECTS -->
+
+            <div class="service-card">
+
+                <h3 class="metallic">
+                    Creative Projects
+                </h3>
+
+                <p>
+                    Custom concepts, experimental designs
+                    and those wonderfully random ideas that
+                    deserve to become something real.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         MY WORK
+    ====================================== -->
+
+    <section
+        class="creative"
+        id="creative"
+    >
+
+
+        <h2 class="section-title metallic">
+            Creative Projects
+        </h2>
+
+
+        <p class="creative-note">
+
+            We don't just create for the office.
+            Sometimes creativity means taking an idea,
+            having a little fun with it and actually
+            bringing it to life.
+
+        </p>
+
+
+        <div class="projects-grid">
+
+
+            <!-- =================================
+                 OFFICE / BUSINESS
+            ================================== -->
+
+            <div class="project-card">
+
+
+                <div class="project-images">
+
+                    <img
+                        src="images/1000294097.png"
+                        alt="Business project"
+                    >
+
+                    <img
+                        src="images/1000294099.png"
+                        alt="Business project"
+                    >
+
+                    <img
+                        src="images/1000294879.png"
+                        alt="Business project"
+                    >
+
+                    <img
+                        src="images/1000294880.jpg"
+                        alt="Business project"
+                    >
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3 class="metallic">
+                        Office & Business
+                    </h3>
+
+                    <p>
+                        Business cards, office designs,
+                        professional documents and more.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 MARKETING
+            ================================== -->
+
+            <div class="project-card">
+
+
+                <div class="project-images">
+
+                    <img
+                        src="images/1000293944.jpg"
+                        alt="Marketing project"
+                    >
+
+                    <img
+                        src="images/1000293945.jpg"
+                        alt="Marketing project"
+                    >
+
+                    <img
+                        src="images/1000293946.jpg"
+                        alt="Marketing project"
+                    >
+
+                    <img
+                        src="images/1000293947.jpg"
+                        alt="Marketing project"
+                    >
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3 class="metallic">
+                        Marketing
+                    </h3>
+
+                    <p>
+                        Promotional designs and advertisements
+                        created to make people stop and look.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =================================
+                 CREATIVE PROJECTS
+            ================================== -->
+
+            <div class="project-card">
+
+
+                <div class="project-images">
+
+                    <img
+                        src="images/1000293977.jpg"
+                        alt="Digital creative design"
+                    >
+
+                    <img
+                        src="images/1000293975.jpg"
+                        alt="Client holding creative card"
+                    >
+
+                    <img
+                        src="images/1000293976.jpg"
+                        alt="Digital creative design"
+                    >
+
+                    <img
+                        src="images/1000293974.jpg"
+                        alt="Client holding creative card"
+                    >
+
+                </div>
+
+
+                <div class="project-info">
+
+                    <h3 class="metallic">
+                        Creative Projects
+                    </h3>
+
+                    <p>
+                        Custom cards, character concepts,
+                        physical creations and ideas brought
+                        to life.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         CONTACT
+    ====================================== -->
+
+    <section
+        class="contact"
+        id="contact"
+    >
+
+
+        <h2 class="contact-title metallic">
+            Let's Create Something ✦
+        </h2>
+
+
+        <p class="section-intro">
+            Have an idea? Let's turn it into something real.
+        </p>
+
+
+        <div class="contact-box">
+
+
+            <p>
+                Whether it's professional, creative,
+                completely random or somewhere in between.
+            </p>
+
+
+            <a
+                href="mailto:ac.always.creative@gmail.com"
+                class="email"
+            >
+                ac.always.creative@gmail.com
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    <footer>
+
+        © 2026 AC Creative · Always Creating
+
+    </footer>
+
+
+</body>
+
+</html>
