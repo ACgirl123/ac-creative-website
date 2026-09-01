@@ -630,68 +630,142 @@
  font-size: 13px;
  }
 
- /* =========================================
- MOBILE
- ========================================= */
- @media (max-width: 800px) {
- nav {
- padding: 15px 5px;
- }
+/* =========================================
+   MOBILE — IMAGE FIXES ONLY
+   ========================================= */
 
- nav a {
- margin: 0 6px;
- font-size: 13px;
- }
+   @media (max-width: 800px) {
 
- .hero {
- min-height: 68vh;
- padding: 60px 20px;
- }
+nav {
+    padding: 15px 5px;
+}
 
- .logo {
- width: 225px;
- }
+nav a {
+    margin: 0 6px;
+    font-size: 13px;
+}
 
- .hero h2 {
- font-size: 28px;
- }
+.hero {
+    min-height: 68vh;
+    padding: 60px 20px;
+}
 
- section {
- padding: 50px 5%;
- }
+.logo {
+    width: 225px;
+}
 
- .section-title {
- font-size: 30px;
- }
+.hero h2 {
+    font-size: 28px;
+}
 
- .services-grid {
- grid-template-columns: 1fr;
- }
+section {
+    padding: 50px 5%;
+}
 
- .projects-grid {
- grid-template-columns: 1fr;
- }
+.section-title {
+    font-size: 30px;
+}
 
- .project-images img {
- height: 190px;
- }
- }
+.services-grid {
+    grid-template-columns: 1fr;
+}
 
- @media (max-width: 500px) {
- .project-images {
- grid-template-columns: repeat(2, 1fr);
- }
+.projects-grid {
+    grid-template-columns: 1fr;
+}
 
- .project-images img {
- height: auto;
- aspect-ratio: auto;
- object-fit: contain;
- }
+/* =====================================
+   ALL PROJECT IMAGES ON PHONE
+   ===================================== */
 
- .contact-title {
- font-size: 31px;
- }
- }
+.project-images {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+}
+
+.project-images img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    display: block;
+}
+
+}
+
+
+/* =========================================
+SMALL PHONE
+========================================= */
+
+@media (max-width: 500px) {
+
+.project-images {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3px;
+}
+
+.project-images img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+}
+
+/* =====================================
+   OFFICE & BUSINESS
+   ===================================== */
+
+.project-card:nth-child(1) .project-images {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.project-card:nth-child(1) .project-images img {
+    height: 180px;
+}
+
+
+/* =====================================
+   MARKETING
+   ===================================== */
+
+.project-card:nth-child(2) .project-images {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.project-card:nth-child(2) .project-images img {
+    height: 180px;
+    object-fit: cover;
+}
+
+
+/* =====================================
+   CREATIVE PROJECTS
+   ===================================== */
+
+.project-card:nth-child(3) .project-images {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+/* Digital designs */
+.project-card:nth-child(3) .project-images img:nth-child(1),
+.project-card:nth-child(3) .project-images img:nth-child(3) {
+    height: 180px;
+    object-fit: cover;
+}
+
+/* Real-life photos */
+.project-card:nth-child(3) .project-images img:nth-child(2),
+.project-card:nth-child(3) .project-images img:nth-child(4) {
+    height: 220px;
+    object-fit: cover;
+}
+
+
+.contact-title {
+    font-size: 31px;
+}
+
+}
  </style>
 </head>
 
