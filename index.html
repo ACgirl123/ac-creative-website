@@ -1,2227 +1,2261 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
 
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#111318">
+<meta name="description" content="AC Creative — creative ideas, bold designs and endless possibilities. Explore web design, marketing, business design and creative projects.">
 <title>AC Creative | Always Creating</title>
 
 <style>
+/* ========================================
+   AC CREATIVE | ALWAYS CREATING
+   Single-file website: HTML, CSS and JS
+======================================== */
 
-/* =========================================
-RESET
-========================================= */
+:root {
+    color-scheme: dark;
+    --bg: #080808;
+    --bg-soft: #111315;
+    --surface: rgba(22, 22, 22, .94);
+    --surface-hover: #202020;
+    --text: #f5f5f5;
+    --muted: #c2c2c2;
+    --subtle: #929292;
+    --border: rgba(192, 192, 192, .22);
+    --pink: #ff3e9d; /* legacy variable now represents electric pink */
+    --blue: #2589ff; /* electric blue companion accent */
+    --pink: #ff3e9d;
+    --blue: #2589ff;
+    --chrome: #c7ced8;
+    --silver: #c7ced8;
+    --shadow: rgba(0, 0, 0, .35);
+    --nav-bg: rgba(8, 8, 8, .92);
+    --hero-bg: rgba(12, 13, 14, .88);
+    --card-top: rgba(255, 62, 157, .85);
+    --button-text: #080808;
+}
+
+html[data-theme="light"] {
+    color-scheme: light;
+    --bg: #f7f8fc;
+    --bg-soft: #edf1f8;
+    --surface: rgba(255, 255, 255, .92);
+    --surface-hover: #eaf0fb;
+    --text: #25231f;
+    --muted: #55524b;
+    --subtle: #777168;
+    --border: rgba(95, 111, 139, .28);
+    --pink: #d91f78; /* accessible pink accent in light mode */
+    --blue: #1264ce; /* accessible blue accent in light mode */
+    --pink: #d91f78;
+    --blue: #1264ce;
+    --chrome: #727d8b;
+    --silver: #727d8b;
+    --shadow: rgba(49, 39, 15, .10);
+    --nav-bg: rgba(247, 248, 252, .94);
+    --hero-bg: rgba(247, 248, 252, .87);
+    --card-top: rgba(217, 31, 120, .85);
+    --button-text: #ffffff;
+}
 
 * {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
 html {
-scroll-behavior: smooth;
+    scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
-background: #080808;
-color: #f5f5f5;
-font-family: Arial, Helvetica, sans-serif;
-line-height: 1.6;
-overflow-x: hidden;
-position: relative;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.65;
+    overflow-x: hidden;
+    position: relative;
+    transition: background .25s ease, color .25s ease;
 }
 
-
-/* =========================================
-SHINY GOLD HEADINGS
-========================================= */
-
-.metallic {
-background: linear-gradient(
-135deg,
-#8f6505 0%,
-#c99716 18%,
-#ffe89a 38%,
-#fff4bd 50%,
-#d4af37 65%,
-#a87808 82%,
-#f5d76e 100%
-);
-
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
-
-font-weight: 700;
-}
-
-
-/* =========================================
-MODERN METALLIC BACKGROUND
-========================================= */
+/* Subtle chrome, electric pink and blue abstract background */
 
 body::before {
-content: "";
-position: fixed;
-inset: 0;
-pointer-events: none;
-z-index: -2;
-
-background:
-
-linear-gradient(
-135deg,
-transparent 0%,
-transparent 22%,
-rgba(54, 57, 60, 0.72) 22.2%,
-rgba(29, 31, 33, 0.9) 38%,
-transparent 38.2%
-),
-
-linear-gradient(
-135deg,
-transparent 0%,
-transparent 22%,
-rgba(212, 175, 55, 0.20) 22.15%,
-rgba(212, 175, 55, 0.04) 22.5%,
-transparent 23%
-),
-
-linear-gradient(
-315deg,
-transparent 0%,
-transparent 46%,
-rgba(45, 48, 51, 0.75) 46.2%,
-rgba(19, 20, 22, 0.95) 62%,
-transparent 62.2%
-),
-
-linear-gradient(
-315deg,
-transparent 0%,
-transparent 46%,
-rgba(192, 192, 192, 0.16) 46.15%,
-rgba(192, 192, 192, 0.025) 46.5%,
-transparent 47%
-),
-
-linear-gradient(
-155deg,
-transparent 0%,
-transparent 67%,
-rgba(39, 42, 45, 0.78) 67.2%,
-rgba(18, 19, 21, 0.95) 81%,
-transparent 81.2%
-),
-
-linear-gradient(
-180deg,
-#151719 0%,
-#0b0c0e 48%,
-#101214 100%
-);
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background:
+        radial-gradient(
+            ellipse at 8% 15%,
+            rgba(192, 192, 192, .07),
+            transparent 33%
+        ),
+        radial-gradient(
+            ellipse at 92% 72%,
+            rgba(255, 62, 157, .085),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            transparent 0%,
+            transparent 23%,
+            rgba(192, 192, 192, .045) 23.2%,
+            rgba(192, 192, 192, .012) 34%,
+            transparent 34.2%
+        ),
+        linear-gradient(
+            315deg,
+            transparent 0%,
+            transparent 44%,
+            rgba(37, 137, 255, .065) 44.2%,
+            rgba(255, 62, 157, .018) 57%,
+            transparent 57.2%
+        ),
+        linear-gradient(
+            180deg,
+            var(--bg-soft),
+            var(--bg) 70%,
+            var(--bg-soft)
+        );
 }
-
 
 body::after {
-content: "";
-position: fixed;
-inset: 0;
-pointer-events: none;
-z-index: -1;
-
-background:
-
-linear-gradient(
-120deg,
-transparent 0%,
-rgba(255, 255, 255, 0.045) 20%,
-transparent 38%
-),
-
-linear-gradient(
-300deg,
-transparent 0%,
-transparent 45%,
-rgba(212, 175, 55, 0.08) 45.2%,
-rgba(212, 175, 55, 0.015) 53%,
-transparent 53.2%
-),
-
-linear-gradient(
-90deg,
-rgba(255, 255, 255, 0.015),
-transparent 35%,
-rgba(255, 255, 255, 0.025) 70%,
-transparent
-);
-
-box-shadow:
-inset 0 0 140px rgba(0, 0, 0, 0.8);
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        linear-gradient(
+            120deg,
+            transparent 12%,
+            rgba(255, 255, 255, .025) 27%,
+            transparent 41%
+        ),
+        linear-gradient(
+            90deg,
+            transparent 20%,
+            rgba(192, 192, 192, .018) 55%,
+            transparent 80%
+        );
+    box-shadow: inset 0 0 130px var(--shadow);
 }
 
+html[data-theme="light"] body::before {
+    background:
+        radial-gradient(
+            ellipse at 8% 15%,
+            rgba(164, 123, 19, .07),
+            transparent 33%
+        ),
+        radial-gradient(
+            ellipse at 92% 72%,
+            rgba(137, 137, 137, .08),
+            transparent 35%
+        ),
+        linear-gradient(
+            135deg,
+            transparent 0%,
+            transparent 23%,
+            rgba(164, 123, 19, .045) 23.2%,
+            rgba(164, 123, 19, .012) 34%,
+            transparent 34.2%
+        ),
+        linear-gradient(
+            315deg,
+            transparent 0%,
+            transparent 44%,
+            rgba(137, 137, 137, .055) 44.2%,
+            rgba(137, 137, 137, .012) 57%,
+            transparent 57.2%
+        ),
+        linear-gradient(
+            180deg,
+            var(--bg-soft),
+            var(--bg) 70%,
+            var(--bg-soft)
+        );
+}
 
-/* =========================================
-HEADINGS
-========================================= */
+a {
+    color: inherit;
+}
 
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button {
+    font: inherit;
+}
+
+:focus-visible {
+    outline: 2px solid var(--pink);
+    outline-offset: 4px;
+}
+
+::selection {
+    background: var(--pink);
+    color: #111;
+}
+
+/* Chrome, electric pink and blue headings */
+
+.metallic,
 h1,
 h2,
-h3,
-.section-title,
-.contact-title,
-.metallic {
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
-
-font-weight: 700;
-
-background: linear-gradient(
-135deg,
-#8f6505 0%,
-#c99716 18%,
-#ffe89a 38%,
-#fff4bd 50%,
-#d4af37 65%,
-#a87808 82%,
-#f5d76e 100%
-);
-
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
+h3 {
+    font-family:
+        "Arial Rounded MT Bold",
+        "Trebuchet MS",
+        Arial,
+        sans-serif;
+    font-weight: 700;
+    background: linear-gradient(
+        110deg,
+        #f7f9ff 0%,
+        #aab5c5 12%,
+        #ffffff 22%,
+        #ff3e9d 35%,
+        #ff8fc5 43%,
+        #dce4f0 51%,
+        #2589ff 64%,
+        #8cc6ff 74%,
+        #ffffff 84%,
+        #aab5c5 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 1px 0 rgba(0, 0, 0, .25));
 }
 
+/* Light mode keeps the same colourful identity with deeper, readable accents */
 
-/* =========================================
-NAVIGATION
-========================================= */
+html[data-theme="light"] .metallic,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3 {
+    background: linear-gradient(
+        110deg,
+        #657080 0%,
+        #aeb8c7 16%,
+        #d91f78 32%,
+        #f05a9e 42%,
+        #77879d 52%,
+        #1264ce 68%,
+        #5d9de8 80%,
+        #526071 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+}
+
+/* Navigation */
 
 nav {
-position: sticky;
-top: 0;
-z-index: 1000;
-
-background: rgba(8, 8, 8, 0.94);
-
-backdrop-filter: blur(10px);
-
-border-bottom:
-1px solid rgba(192, 192, 192, 0.25);
-
-padding: 18px 8%;
-
-text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    padding: 15px 5%;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
 }
-
 
 nav a {
-color: #eeeeee;
-text-decoration: none;
-
-margin: 0 16px;
-
-font-size: 15px;
-
-transition: 0.3s;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color .2s ease;
 }
-
 
 nav a:hover {
-color: #d4af37;
+    color: var(--pink);
 }
 
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 7px 13px;
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: border-color .2s ease, background .2s ease;
+}
 
-/* =========================================
-HERO
-========================================= */
+.theme-toggle:hover {
+    border-color: var(--pink);
+    background: var(--surface-hover);
+}
+
+/* Hero */
 
 .hero {
-
-min-height: 72vh;
-
-display: flex;
-
-align-items: center;
-
-justify-content: center;
-
-text-align: center;
-
-padding: 65px 20px;
-
-position: relative;
-
-background:
-
-linear-gradient(
-135deg,
-rgba(18, 20, 22, 0.94),
-rgba(8, 9, 10, 0.82)
-);
-
-overflow: hidden;
+    min-height: 75vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 65px 20px 75px;
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        var(--hero-bg),
+        transparent 85%
+    );
+    isolation: isolate;
 }
 
+.hero::before,
+.hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+}
 
 .hero::before {
-
-content: "";
-
-position: absolute;
-
-width: 420px;
-height: 420px;
-
-right: -180px;
-top: 15%;
-
-border:
-1px solid rgba(212, 175, 55, 0.22);
-
-border-radius: 50%;
-
-transform: rotate(25deg);
-
-box-shadow:
-
-0 0 0 25px rgba(212, 175, 55, 0.025),
-
-0 0 0 60px rgba(192, 192, 192, 0.015);
+    width: 400px;
+    height: 400px;
+    right: -210px;
+    top: 10%;
+    border: 1px solid rgba(212, 175, 55, .25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 25px rgba(255, 62, 157, .035),
+        0 0 0 60px rgba(192, 192, 192, .025);
 }
-
 
 .hero::after {
-
-content: "";
-
-position: absolute;
-
-width: 220px;
-height: 220px;
-
-left: -100px;
-bottom: 10%;
-
-border:
-1px solid rgba(192, 192, 192, 0.14);
-
-transform: rotate(45deg);
+    width: 170px;
+    height: 170px;
+    left: -100px;
+    bottom: 9%;
+    border: 1px solid rgba(192, 192, 192, .2);
+    transform: rotate(45deg);
 }
-
 
 .hero-content {
-
-max-width: 850px;
-
-position: relative;
-
-z-index: 2;
+    max-width: 800px;
+    position: relative;
+    z-index: 1;
 }
-
-
-/* =========================================
-LOGO
-========================================= */
 
 .logo {
-
-width: 235px;
-
-max-width: 78%;
-
-display: block;
-
-margin: 0 auto 18px;
-
-border-radius: 20px;
-
-box-shadow:
-0 0 35px rgba(212, 175, 55, 0.25);
+    display: block;
+    width: 245px;
+    max-width: 78%;
+    height: auto;
+    margin: 0 auto 22px;
+    border-radius: 20px;
+    box-shadow: 0 0 35px rgba(255, 62, 157, .18);
 }
-
 
 .hero h1 {
-display: none;
+    display: none;
 }
-
 
 .hero h2 {
-
-font-size: 34px;
-
-font-weight: 700;
-
-letter-spacing: 1px;
-
-margin-bottom: 16px;
+    font-size: clamp(30px, 5vw, 43px);
+    line-height: 1.2;
+    letter-spacing: .5px;
+    margin-bottom: 18px;
 }
-
 
 .hero p {
-
-max-width: 650px;
-
-margin: 0 auto 28px;
-
-color: #cccccc;
-
-font-size: 17px;
+    max-width: 620px;
+    margin: 0 auto 28px;
+    color: var(--muted);
+    font-size: clamp(16px, 2vw, 19px);
 }
 
+.hero .tagline {
+    color: var(--text);
+    font-size: clamp(18px, 2.5vw, 22px);
+    font-weight: 600;
+    margin-bottom: 12px;
+}
 
-/* =========================================
-BUTTON
-========================================= */
+/* Buttons */
 
 .button {
-
-display: inline-block;
-
-background:
-
-linear-gradient(
-135deg,
-#a77b12,
-#f4d76d,
-#ffffff,
-#d4af37
-);
-
-color: #080808;
-
-padding: 14px 30px;
-
-border-radius: 30px;
-
-text-decoration: none;
-
-font-weight: bold;
-
-transition: 0.3s;
-
-box-shadow:
-0 5px 20px rgba(212, 175, 55, 0.12);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 12px 27px;
+    border: 1px solid rgba(255, 240, 166, .45);
+    border-radius: 30px;
+    background: linear-gradient(
+        125deg,
+        #d91f78,
+        #2589ff 35%,
+        #dce4f0 52%,
+        #ff3e9d 75%,
+        #d91f78
+    );
+    color: var(--button-text);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    box-shadow: 0 5px 22px rgba(255, 62, 157, .14);
+    transition: transform .2s ease, box-shadow .2s ease;
 }
-
 
 .button:hover {
-
-transform: translateY(-4px);
-
-box-shadow:
-0 10px 30px rgba(212, 175, 55, 0.25);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 28px rgba(37, 137, 255, .2);
 }
 
-
-/* =========================================
-SECTIONS
-========================================= */
+/* Shared sections */
 
 section {
-
-padding: 55px 8%;
-
-position: relative;
+    padding: 65px 7%;
+    position: relative;
 }
-
 
 .section-title {
-
-text-align: center;
-
-font-size: 36px;
-
-margin-bottom: 14px;
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
+    text-align: center;
+    font-size: clamp(29px, 4vw, 37px);
+    line-height: 1.25;
+    margin-bottom: 14px;
 }
-
 
 .section-intro {
-
-text-align: center;
-
-max-width: 700px;
-
-margin: 0 auto 35px;
-
-color: #bdbdbd;
+    max-width: 680px;
+    margin: 0 auto 35px;
+    text-align: center;
+    color: var(--muted);
 }
 
-
-/* =========================================
-ABOUT
-========================================= */
-
-.about {
-
-background:
-
-linear-gradient(
-180deg,
-rgba(13, 13, 13, 0.88),
-rgba(17, 17, 17, 0.82)
-);
+.section-kicker {
+    display: block;
+    margin-bottom: 10px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pink);
 }
 
+/* Services */
 
-.about-box {
-
-max-width: 850px;
-
-margin: auto;
-
-text-align: center;
-
-background:
-rgba(20, 20, 20, 0.88);
-
-border:
-1px solid #c0c0c0;
-
-border-radius: 20px;
-
-padding: 32px;
-
-box-shadow:
-0 0 35px rgba(192, 192, 192, 0.04);
+.services {
+    background: linear-gradient(
+        180deg,
+        transparent,
+        rgba(125, 125, 125, .025),
+        transparent
+    );
 }
-
-
-.about-box p {
-
-color: #dddddd;
-
-margin-bottom: 12px;
-}
-
-
-.about-box p:last-child {
-
-margin-bottom: 0;
-}
-
-
-/* =========================================
-SERVICES
-========================================= */
 
 .services-grid {
-
-display: grid;
-
-grid-template-columns:
-repeat(3, 1fr);
-
-gap: 25px;
-
-max-width: 1050px;
-
-margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1050px;
+    margin: 0 auto;
 }
-
 
 .service-card {
-
-background:
-
-linear-gradient(
-145deg,
-rgba(24, 24, 24, 0.95),
-rgba(16, 16, 16, 0.95)
-);
-
-border:
-1px solid #353535;
-
-border-radius: 18px;
-
-padding: 28px 25px;
-
-text-align: center;
-
-position: relative;
-
-overflow: hidden;
-
-transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+    padding: 29px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 10px 25px var(--shadow);
+    transition: transform .25s ease, border-color .25s ease;
 }
-
 
 .service-card::before {
-
-content: "";
-
-position: absolute;
-
-top: 0;
-
-left: 12%;
-
-right: 12%;
-
-height: 1px;
-
-background:
-
-linear-gradient(
-90deg,
-transparent,
-#d4af37,
-#ffffff,
-#d4af37,
-transparent
-);
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        var(--silver),
+        var(--pink),
+        transparent
+    );
 }
-
 
 .service-card::after {
-
-content: "";
-
-position: absolute;
-
-width: 100px;
-
-height: 100px;
-
-right: -55px;
-
-bottom: -55px;
-
-border:
-1px solid rgba(212, 175, 55, 0.12);
-
-border-radius: 50%;
+    content: "";
+    position: absolute;
+    width: 115px;
+    height: 115px;
+    right: -70px;
+    bottom: -70px;
+    border: 1px solid rgba(212, 175, 55, .16);
+    border-radius: 50%;
+    pointer-events: none;
 }
-
 
 .service-card:hover {
-
-transform: translateY(-6px);
-
-border-color: #d4af37;
-
-box-shadow:
-0 12px 30px rgba(0, 0, 0, 0.4);
+    transform: translateY(-5px);
+    border-color: var(--pink);
 }
 
+.service-number {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: var(--pink);
+    font-size: 12px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
 
 .service-card h3 {
-
-font-size: 21px;
-
-margin-bottom: 10px;
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
+    font-size: 23px;
+    line-height: 1.3;
+    margin-bottom: 12px;
 }
-
 
 .service-card p {
-
-color: #bdbdbd;
-
-font-size: 14px;
+    color: var(--muted);
+    font-size: 14px;
 }
 
+.service-card .service-examples {
+    display: block;
+    margin-top: 13px;
+    color: var(--subtle);
+    font-size: 12px;
+}
 
-/* =========================================
-MY WORK
-========================================= */
+/* My Work: visual gallery with temporary image placeholders */
 
 .creative {
-
-background:
-
-linear-gradient(
-180deg,
-rgba(17, 17, 17, 0.88),
-rgba(10, 10, 10, 0.9)
-);
+    background: linear-gradient(
+        180deg,
+        rgba(125, 125, 125, .025),
+        transparent 90%
+    );
 }
-
 
 .creative-note {
-
-max-width: 760px;
-
-margin: 0 auto 35px;
-
-text-align: center;
-
-color: #d2d2d2;
-
-font-size: 17px;
+    max-width: 680px;
+    margin: 0 auto 35px;
+    text-align: center;
+    color: var(--muted);
 }
-
-
-/* =========================================
-PROJECT CARDS
-========================================= */
 
 .projects-grid {
-
-display: grid;
-
-grid-template-columns:
-repeat(3, 1fr);
-
-gap: 25px;
-
-max-width: 1100px;
-
-margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1180px;
+    margin: 0 auto;
 }
 
+.portfolio-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0 auto 28px;
+}
+
+.portfolio-filter {
+    appearance: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 9px 16px;
+    background: var(--surface);
+    color: var(--muted);
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.portfolio-filter:hover,
+.portfolio-filter[aria-pressed="true"] {
+    background: linear-gradient(115deg, var(--pink), var(--blue));
+    color: #ffffff;
+    border-color: var(--pink);
+}
+
+.project-card[hidden] {
+    display: none;
+}
 
 .project-card {
-
-background: #161616;
-
-border:
-1px solid #333333;
-
-border-radius: 18px;
-
-overflow: hidden;
-
-transition: 0.3s;
-
-position: relative;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    padding: 15px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 10px 25px var(--shadow);
+    transition: transform .25s ease, border-color .25s ease;
 }
-
 
 .project-card:hover {
-
-transform: translateY(-7px);
-
-border-color: #d4af37;
-
-box-shadow:
-0 15px 35px rgba(0, 0, 0, 0.45);
+    transform: translateY(-5px);
+    border-color: var(--pink);
 }
 
-
-/* =========================================
-PROJECT IMAGE GALLERY
-========================================= */
-
-.project-images {
-
-display: grid;
-
-grid-template-columns:
-repeat(2, 1fr);
-
-gap: 3px;
-
-background: #090909;
+.project-placeholder {
+    position: relative;
+    display: flex;
+    min-height: 225px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-bottom: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    isolation: isolate;
+    background: var(--bg-soft);
 }
 
-
-.project-images.single-column {
-
-grid-template-columns: 1fr;
+.project-placeholder::before,
+.project-placeholder::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    opacity: .32;
 }
 
-
-.project-images img {
-
-width: 100%;
-
-height: 180px;
-
-object-fit: cover;
-
-display: block;
-
-transition: 0.3s;
+.project-placeholder::before {
+    width: 190px;
+    height: 190px;
+    transform: translate(-22px, 14px);
 }
 
-
-.project-images img:hover {
-
-transform: scale(1.03);
+.project-placeholder::after {
+    width: 260px;
+    height: 260px;
+    transform: translate(45px, -20px);
 }
 
+.project-placeholder.office { color: #ff8fc5; background: linear-gradient(135deg, rgba(212,175,55,.18), var(--surface), rgba(192,192,192,.10)); }
+.project-placeholder.marketing { color: #f08a62; background: linear-gradient(135deg, rgba(240,138,98,.20), var(--surface), rgba(212,175,55,.10)); }
+.project-placeholder.web { color: #71bfc3; background: linear-gradient(135deg, rgba(113,191,195,.20), var(--surface), rgba(192,192,192,.10)); }
+.project-placeholder.creative-art { color: #bb91d8; background: linear-gradient(135deg, rgba(187,145,216,.22), var(--surface), rgba(212,175,55,.10)); }
 
-.project-info {
-
-padding: 20px;
+.placeholder-content {
+    width: min(80%, 320px);
+    padding: 20px;
+    text-align: center;
 }
 
-
-.project-info h3 {
-
-font-size: 21px;
-
-margin-bottom: 7px;
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
+.placeholder-icon {
+    display: block;
+    margin-bottom: 12px;
+    font-size: 34px;
+    line-height: 1;
 }
 
-
-.project-info p {
-
-color: #bdbdbd;
-
-font-size: 14px;
+.placeholder-title {
+    display: block;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: .4px;
 }
 
+.placeholder-caption {
+    display: block;
+    margin-top: 7px;
+    color: var(--muted);
+    font-size: 12px;
+}
 
-/* =========================================
-PRICE LIST
-========================================= */
+.project-card .project-mark {
+    margin: 0 6px 13px;
+}
+
+.project-card h3,
+.project-card p,
+.project-card .project-tags {
+    margin-left: 6px;
+    margin-right: 6px;
+}
+
+.project-mark {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 19px;
+    color: var(--pink);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.project-mark::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(
+        90deg,
+        var(--pink),
+        transparent
+    );
+}
+
+.project-card h3 {
+    font-size: 23px;
+    line-height: 1.3;
+    margin-bottom: 10px;
+}
+
+.project-card p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 18px;
+}
+
+.project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+.project-tags span {
+    display: inline-block;
+    padding: 5px 10px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+/* Pricing */
 
 .pricing {
-
-background:
-
-linear-gradient(
-135deg,
-rgba(8, 8, 8, 0.97),
-rgba(21, 23, 25, 0.94),
-rgba(11, 12, 13, 0.97)
-);
+    background: linear-gradient(
+        135deg,
+        rgba(125, 125, 125, .035),
+        transparent 60%
+    );
 }
-
 
 .pricing-intro {
-
-text-align: center;
-
-max-width: 700px;
-
-margin: 0 auto 38px;
-
-color: #cfcfcf;
-
-font-size: 16px;
+    max-width: 700px;
+    margin: 0 auto 38px;
+    color: var(--muted);
+    text-align: center;
 }
 
-
-.pricing-grid {
-
-display: grid;
-
-grid-template-columns:
-repeat(2, 1fr);
-
-gap: 28px;
-
-max-width: 1000px;
-
-margin: auto;
+.pricing-subtitle {
+    margin: 38px 0 20px;
+    text-align: center;
+    font-size: 25px;
 }
 
+.package-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
 
 .price-card {
-
-background:
-
-linear-gradient(
-145deg,
-rgba(24, 24, 24, 0.97),
-rgba(12, 12, 12, 0.97)
-);
-
-border:
-1px solid #383838;
-
-border-radius: 20px;
-
-padding: 30px;
-
-position: relative;
-
-overflow: hidden;
-
-transition: 0.3s;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 26px 23px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+    box-shadow: 0 10px 28px var(--shadow);
+    transition: transform .2s ease, border-color .2s ease;
 }
-
-
-.price-card::before {
-
-content: "";
-
-position: absolute;
-
-top: 0;
-
-left: 10%;
-
-right: 10%;
-
-height: 1px;
-
-background:
-
-linear-gradient(
-90deg,
-transparent,
-#d4af37,
-#fff4bd,
-#d4af37,
-transparent
-);
-}
-
 
 .price-card:hover {
-
-transform: translateY(-5px);
-
-border-color: #d4af37;
-
-box-shadow:
-0 15px 35px rgba(0, 0, 0, 0.45);
+    transform: translateY(-4px);
+    border-color: var(--pink);
 }
 
+.price-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 10%;
+    right: 10%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        var(--silver),
+        var(--pink),
+        transparent
+    );
+}
 
 .price-card h3 {
-
-font-size: 25px;
-
-text-align: center;
-
-margin-bottom: 22px;
+    font-size: 22px;
+    margin-bottom: 7px;
 }
 
+.price-card .package-label {
+    color: var(--subtle);
+    font-size: 12px;
+    margin-bottom: 14px;
+}
+
+.price-card .amount {
+    color: var(--pink);
+    font-size: 31px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 17px;
+}
+
+.price-card .amount small {
+    display: block;
+    margin-top: 5px;
+    color: var(--subtle);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.feature-list {
+    list-style: none;
+    margin: 0 0 22px;
+    flex: 1;
+}
+
+/* Clean pricing list: no stars or decorative symbols */
+
+.feature-list li {
+    position: relative;
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.feature-list li:last-child {
+    border-bottom: none;
+}
+
+.price-card .button {
+    width: 100%;
+    margin-top: auto;
+    padding: 11px 15px;
+}
+
+/* Individual services */
+
+.individual-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.individual-card {
+    min-width: 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.individual-card h3 {
+    font-size: 22px;
+    margin-bottom: 14px;
+}
 
 .price-list {
-
-list-style: none;
+    list-style: none;
 }
-
 
 .price-list li {
-
-display: flex;
-
-justify-content: space-between;
-
-align-items: center;
-
-gap: 20px;
-
-padding: 13px 0;
-
-border-bottom:
-1px solid rgba(192, 192, 192, 0.12);
-
-color: #dddddd;
-
-font-size: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 14px;
 }
-
 
 .price-list li:last-child {
-
-border-bottom: none;
+    border-bottom: none;
 }
-
 
 .price-list .price {
-
-color: #f5d76e;
-
-font-weight: bold;
-
-white-space: nowrap;
-
-text-align: right;
+    flex-shrink: 0;
+    color: var(--pink);
+    font-weight: 700;
+    text-align: right;
+    white-space: nowrap;
 }
-
 
 .pricing-note {
-
-text-align: center;
-
-max-width: 700px;
-
-margin: 30px auto 0;
-
-color: #999999;
-
-font-size: 13px;
+    max-width: 800px;
+    margin: 28px auto 0;
+    text-align: center;
+    color: var(--subtle);
+    font-size: 12px;
 }
-
-
-/* =========================================
-PRICING CTA
-========================================= */
 
 .pricing-cta {
-
-text-align: center;
-
-margin-top: 38px;
+    margin-top: 30px;
+    text-align: center;
 }
-
 
 .pricing-cta p {
-
-color: #cccccc;
-
-margin-bottom: 18px;
-
-font-size: 16px;
+    margin-bottom: 17px;
+    color: var(--muted);
 }
 
+/* Terms */
 
-/* =========================================
-CONTACT
-========================================= */
+.terms {
+    max-width: 1000px;
+    margin: 35px auto 0;
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+
+.terms h3 {
+    margin-bottom: 14px;
+    font-size: 21px;
+}
+
+.terms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 25px;
+}
+
+.term {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.term strong {
+    color: var(--text);
+}
+
+/* Contact */
 
 .contact {
-
-text-align: center;
-
-background:
-
-linear-gradient(
-135deg,
-rgba(8, 8, 8, 0.96) 0%,
-rgba(21, 23, 25, 0.92) 28%,
-rgba(11, 12, 13, 0.96) 55%,
-rgba(27, 29, 31, 0.92) 100%
-);
+    text-align: center;
+    background: linear-gradient(
+        135deg,
+        transparent,
+        rgba(125, 125, 125, .04),
+        transparent
+    );
 }
-
 
 .contact-title {
-
-font-size: 40px;
-
-margin-bottom: 12px;
-
-letter-spacing: 1px;
-
-font-family:
-"Arial Rounded MT Bold",
-"Trebuchet MS",
-Arial,
-sans-serif;
+    font-size: clamp(30px, 4vw, 41px);
+    line-height: 1.25;
+    margin-bottom: 12px;
 }
-
 
 .contact-box {
-
-max-width: 700px;
-
-margin: auto;
-
-background:
-
-linear-gradient(
-145deg,
-#171717,
-#101010
-);
-
-border:
-1px solid #c0c0c0;
-
-border-radius: 20px;
-
-padding: 35px;
-
-position: relative;
-
-box-shadow:
-0 0 35px rgba(212, 175, 55, 0.05);
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 32px 25px;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface);
+    box-shadow: 0 10px 30px var(--shadow);
+    position: relative;
+    overflow: hidden;
 }
-
-
-.contact-box::before,
-.contact-box::after {
-
-position: absolute;
-
-font-size: 20px;
-}
-
 
 .contact-box::before {
-
-content: "✦";
-
-top: 14px;
-
-left: 20px;
-
-color: #d4af37;
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 12%;
+    right: 12%;
+    height: 2px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        var(--pink),
+        var(--silver),
+        var(--pink),
+        transparent
+    );
 }
-
-
-.contact-box::after {
-
-content: "✦";
-
-bottom: 14px;
-
-right: 20px;
-
-color: #c0c0c0;
-}
-
 
 .contact-box p {
-
-color: #cccccc;
-
-margin-bottom: 18px;
-
-font-size: 16px;
+    margin-bottom: 22px;
+    color: var(--muted);
 }
 
-
-.email {
-
-color: #d4af37;
-
-font-weight: bold;
-
-text-decoration: none;
-
-font-size: 18px;
+.contact-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-
-.email:hover {
-
-color: #ffffff;
+.contact-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    max-width: 100%;
+    padding: 12px 17px;
+    border: 1px solid var(--border);
+    border-radius: 30px;
+    color: var(--pink);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+    transition: background .2s ease, border-color .2s ease;
 }
 
+.contact-link:hover {
+    background: var(--surface-hover);
+    border-color: var(--pink);
+}
 
-/* =========================================
-FOOTER
-========================================= */
+/* Footer */
 
 footer {
+    padding: 23px 15px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--subtle);
+    font-size: 12px;
+}
 
-text-align: center;
+footer span {
+    color: var(--pink);
+}
 
-padding: 22px;
+/* Responsive tablet */
 
-border-top:
-1px solid #333333;
+@media (max-width: 900px) {
+    nav {
+        gap: 9px 15px;
+        padding: 13px 4%;
+    }
 
-color: #777777;
+    nav a {
+        font-size: 13px;
+    }
 
-font-size: 13px;
+    .package-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .package-grid .price-card:last-child {
+        grid-column: 1 / -1;
+        max-width: 520px;
+        width: 100%;
+        justify-self: center;
+    }
+
+    section {
+        padding: 55px 5%;
+    }
+}
+
+/* Responsive phone */
+
+@media (max-width: 600px) {
+    html {
+        scroll-padding-top: 125px;
+    }
+
+    nav {
+        gap: 8px 14px;
+        padding: 12px 10px;
+    }
+
+    nav a {
+        font-size: 12px;
+    }
+
+    .theme-toggle {
+        min-height: 34px;
+        padding: 6px 11px;
+        font-size: 12px;
+    }
+
+    .hero {
+        min-height: 65vh;
+        padding: 50px 20px 60px;
+    }
+
+    .logo {
+        width: 215px;
+        margin-bottom: 20px;
+    }
+
+    .hero h2 {
+        font-size: 30px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    section {
+        padding: 47px 5%;
+    }
+
+    .section-title {
+        font-size: 29px;
+    }
+
+    .section-intro,
+    .creative-note,
+    .pricing-intro {
+        font-size: 14px;
+        margin-bottom: 27px;
+    }
+
+    .services-grid,
+    .projects-grid,
+    .package-grid,
+    .individual-grid,
+    .terms-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .service-card,
+    .project-card {
+        padding: 24px 21px;
+    }
+
+    .service-card h3,
+    .project-card h3 {
+        font-size: 21px;
+    }
+
+    .project-placeholder {
+        min-height: 190px;
+    }
+
+    .portfolio-filters {
+        gap: 8px;
+        margin-bottom: 22px;
+    }
+
+    .portfolio-filter {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    .package-grid .price-card:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+
+    .price-card {
+        padding: 25px 22px;
+    }
+
+    .pricing-subtitle {
+        font-size: 23px;
+        margin-top: 32px;
+    }
+
+    .individual-card {
+        padding: 22px 18px;
+    }
+
+    .price-list li {
+        font-size: 13px;
+        gap: 10px;
+    }
+
+    .price-list .price {
+        font-size: 13px;
+    }
+
+    .terms {
+        padding: 21px 18px;
+    }
+
+    .contact-title {
+        font-size: 30px;
+    }
+
+    .contact-box {
+        padding: 29px 17px;
+    }
+
+    .contact-links {
+        flex-direction: column;
+    }
+
+    .contact-link {
+        width: 100%;
+        font-size: 13px;
+    }
+
+    .hero::before {
+        width: 280px;
+        height: 280px;
+        right: -190px;
+    }
+}
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+    }
 }
 
 
-/* =========================================
-MOBILE
-========================================= */
-
-@media (max-width: 800px) {
-
-nav {
-
-padding: 15px 5px;
-
-white-space: nowrap;
-
-overflow-x: auto;
+/* ========================================
+   AC CREATIVE 2.0 — INTERACTIVE STUDIO
+   Gold-free: electric pink, electric blue, chrome silver.
+======================================== */
+:root {
+    --pink: #ff3e9d;
+    --blue: #2589ff;
+    --chrome: #c7ced8;
+    --chrome-bright: #edf1f8;
+    --bg: #111318;
+    --bg-soft: #191d26;
+    --surface: rgba(25, 29, 38, .94);
+    --surface-hover: #252b38;
+    --text: #f7f9ff;
+    --muted: #c2c9d5;
+    --subtle: #929daf;
+    --border: rgba(199, 206, 216, .23);
+    --shadow: rgba(0, 0, 0, .32);
+    --nav-bg: rgba(17, 19, 24, .93);
+    --hero-bg: rgba(17, 19, 24, .86);
+    --card-top: #ff3e9d;
+    --button-text: #111318;
+}
+html[data-theme="light"] {
+    --pink: #d91f78;
+    --blue: #1264ce;
+    --chrome: #667184;
+    --chrome-bright: #394354;
+    --bg: #f5f7fb;
+    --bg-soft: #eaf0fb;
+    --surface: rgba(255, 255, 255, .96);
+    --surface-hover: #edf3ff;
+    --text: #202432;
+    --muted: #50596b;
+    --subtle: #737d8f;
+    --border: rgba(76, 93, 120, .22);
+    --shadow: rgba(39, 52, 78, .10);
+    --nav-bg: rgba(245, 247, 251, .94);
+    --hero-bg: rgba(245, 247, 251, .88);
+    --card-top: #d91f78;
+    --button-text: #fff;
 }
 
-nav a {
-
-margin: 0 6px;
-
-font-size: 13px;
+/* A tiny progress line gives the page a more app-like feel. */
+#scrollProgress {
+    position: fixed;
+    z-index: 2000;
+    inset: 0 auto auto 0;
+    width: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--pink), var(--blue), var(--chrome));
+    box-shadow: 0 0 14px rgba(255, 62, 157, .45);
 }
+
+/* Chrome-like headings: pink to blue to silver, with NO gold. */
+.metallic, h1, h2, h3 {
+    background: linear-gradient(105deg, var(--pink) 0%, #ff8fc5 22%, var(--chrome-bright) 42%, #8cc6ff 58%, var(--blue) 78%, var(--pink) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+}
+html[data-theme="light"] .metallic,
+html[data-theme="light"] h1,
+html[data-theme="light"] h2,
+html[data-theme="light"] h3 {
+    background: linear-gradient(105deg, var(--pink) 0%, #a82b70 25%, #667184 45%, var(--blue) 68%, #273c65 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    filter: none;
+}
+
+body::before {
+    background:
+        radial-gradient(ellipse at 8% 15%, rgba(255, 62, 157, .12), transparent 34%),
+        radial-gradient(ellipse at 92% 72%, rgba(37, 137, 255, .12), transparent 35%),
+        linear-gradient(135deg, transparent 24%, rgba(199, 206, 216, .035) 24.2%, transparent 35%),
+        linear-gradient(315deg, transparent 43%, rgba(255, 62, 157, .035) 43.2%, transparent 57%),
+        linear-gradient(180deg, var(--bg-soft), var(--bg) 70%, var(--bg-soft));
+}
+html[data-theme="light"] body::before {
+    background:
+        radial-gradient(ellipse at 8% 15%, rgba(217, 31, 120, .08), transparent 34%),
+        radial-gradient(ellipse at 92% 72%, rgba(18, 100, 206, .09), transparent 35%),
+        linear-gradient(135deg, transparent 24%, rgba(76, 93, 120, .035) 24.2%, transparent 35%),
+        linear-gradient(315deg, transparent 43%, rgba(217, 31, 120, .025) 43.2%, transparent 57%),
+        linear-gradient(180deg, var(--bg-soft), var(--bg) 70%, var(--bg-soft));
+}
+
+nav { box-shadow: 0 8px 25px rgba(0,0,0,.04); }
+nav a { position: relative; }
+nav a::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 100%; bottom: -5px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--pink), var(--blue));
+    transition: right .22s ease;
+}
+nav a:hover::after, nav a:focus-visible::after { right: 0; }
 
 .hero {
-
-min-height: 68vh;
-
-padding: 60px 20px;
+    min-height: min(780px, 84vh);
+    background:
+        radial-gradient(ellipse at 80% 28%, rgba(37,137,255,.10), transparent 33%),
+        radial-gradient(ellipse at 15% 75%, rgba(255,62,157,.10), transparent 32%),
+        linear-gradient(145deg, var(--hero-bg), transparent 82%);
 }
-
-.logo {
-
-width: 225px;
+.hero::before {
+    border-color: rgba(37, 137, 255, .35);
+    box-shadow: 0 0 0 25px rgba(255,62,157,.035), 0 0 0 60px rgba(199,206,216,.035);
 }
-
-.hero h2 {
-
-font-size: 28px;
+.hero::after { border-color: rgba(255,62,157,.38); }
+.logo { box-shadow: 0 0 0 1px rgba(199,206,216,.18), 0 18px 45px rgba(37,137,255,.10); }
+.hero .tagline { color: var(--text); }
+.button {
+    border: 0;
+    background: linear-gradient(110deg, var(--pink), #ff8fc5 35%, var(--chrome) 52%, #8cc6ff 68%, var(--blue));
+    color: #111318;
+    box-shadow: 0 8px 26px rgba(255,62,157,.16), 0 5px 25px rgba(37,137,255,.13);
 }
+html[data-theme="light"] .button { color: #fff; }
+.button:hover { box-shadow: 0 12px 32px rgba(255,62,157,.22), 0 8px 28px rgba(37,137,255,.18); }
 
-section {
-
-padding: 50px 5%;
+/* The ticker breaks up the usual stack of scrolling sections. */
+.creative-ticker {
+    overflow: hidden;
+    border-block: 1px solid var(--border);
+    background: linear-gradient(90deg, rgba(255,62,157,.10), rgba(37,137,255,.10));
+    padding: 15px 0;
 }
-
-.section-title {
-
-font-size: 30px;
+.creative-ticker-track {
+    display: flex;
+    width: max-content;
+    gap: 25px;
+    align-items: center;
+    animation: studioTicker 30s linear infinite;
 }
-
-.services-grid {
-
-grid-template-columns: 1fr;
+.creative-ticker:hover .creative-ticker-track { animation-play-state: paused; }
+.creative-ticker span {
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    white-space: nowrap;
 }
+.creative-ticker .ticker-pink { color: var(--pink); }
+.creative-ticker .ticker-blue { color: var(--blue); }
+.creative-ticker .ticker-chrome { color: var(--chrome); }
+@keyframes studioTicker { to { transform: translateX(-50%); } }
 
-.projects-grid {
+/* Give each service card a different personality. */
+.service-card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.service-card:nth-child(4n+1) { --service-accent: var(--pink); }
+.service-card:nth-child(4n+2) { --service-accent: var(--blue); }
+.service-card:nth-child(4n+3) { --service-accent: var(--chrome); }
+.service-card:nth-child(4n+4) { --service-accent: #bb91d8; }
+.service-card::before { background: linear-gradient(90deg, transparent, var(--service-accent), transparent); }
+.service-card:hover { border-color: var(--service-accent); box-shadow: 0 14px 34px var(--shadow); }
+.service-card li::before, .service-number { color: var(--service-accent, var(--pink)); }
+.service-number { display: inline-block; margin-bottom: 12px; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; }
+.service-examples { display: block; margin-top: 15px; color: var(--subtle); font-size: 12px; }
 
-grid-template-columns: 1fr;
+.project-card { transition: transform .25s ease, border-color .25s ease, box-shadow .25s ease; }
+.project-card:hover { box-shadow: 0 18px 36px var(--shadow); }
+.project-placeholder.office { color: var(--pink); background: linear-gradient(135deg, rgba(255,62,157,.22), var(--surface), rgba(199,206,216,.12)); }
+.project-placeholder.marketing { color: var(--blue); background: linear-gradient(135deg, rgba(37,137,255,.22), var(--surface), rgba(255,62,157,.10)); }
+.project-placeholder.web { color: var(--chrome); background: linear-gradient(135deg, rgba(199,206,216,.20), var(--surface), rgba(37,137,255,.12)); }
+.project-placeholder.creative-art { color: #bb91d8; background: linear-gradient(135deg, rgba(187,145,216,.22), var(--surface), rgba(255,62,157,.10)); }
+.project-placeholder::before { border-radius: 28% 72% 56% 44% / 38% 34% 66% 62%; transform: rotate(22deg) translate(15%, 5%); }
+.project-placeholder::after { border-radius: 50%; border-style: dashed; transform: translate(-20%, -12%); }
+.placeholder-icon { border-radius: 23px 10px 23px 10px; background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(37,137,255,.08)); }
+.portfolio-filter:hover, .portfolio-filter[aria-pressed="true"] {
+    color: var(--text);
+    border-color: var(--pink);
+    background: linear-gradient(110deg, rgba(255,62,157,.17), rgba(37,137,255,.15));
 }
+.project-tags span { border-color: var(--border); }
 
+/* Reveal cards gently as they enter view; fallback is visible if JS is off. */
+.js-reveal { opacity: 0; transform: translateY(18px); transition: opacity .55s ease, transform .55s ease; }
+.js-reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-/* =====================================
-ALL PROJECT IMAGES ON PHONE
-===================================== */
-
-.project-images {
-
-grid-template-columns:
-repeat(2, 1fr);
-
-gap: 3px;
+/* Friendly floating shortcut for returning to the top. */
+#backToTop {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    z-index: 900;
+    width: 46px;
+    height: 46px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: linear-gradient(135deg, var(--pink), var(--blue));
+    color: #fff;
+    font-size: 21px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 25px var(--shadow);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity .2s ease, transform .2s ease;
 }
+#backToTop.is-visible { opacity: 1; pointer-events: auto; transform: translateY(0); }
 
-.project-images img {
-
-width: 100%;
-
-height: 190px;
-
-object-fit: cover;
-
-display: block;
+@media (max-width: 560px) {
+    .hero { min-height: auto; }
+    .creative-ticker { padding: 12px 0; }
+    .creative-ticker span { font-size: 10px; letter-spacing: 1.5px; }
+    #backToTop { right: 12px; bottom: 12px; width: 42px; height: 42px; }
 }
-
-
-/* =====================================
-PRICE LIST ON PHONE
-===================================== */
-
-.pricing-grid {
-
-grid-template-columns: 1fr;
-
-gap: 20px;
-}
-
-.price-card {
-
-padding: 25px 20px;
-}
-
-.price-card h3 {
-
-font-size: 23px;
-}
-
-.price-list li {
-
-font-size: 14px;
-
-gap: 12px;
-}
-
-}
-
-
-/* =========================================
-SMALL PHONE
-========================================= */
-
-@media (max-width: 500px) {
-
-.project-images {
-
-grid-template-columns:
-repeat(2, 1fr);
-
-gap: 3px;
-}
-
-.project-images img {
-
-width: 100%;
-
-height: 180px;
-
-object-fit: cover;
-
-display: block;
-}
-
-
-/* =====================================
-OFFICE & BUSINESS
-===================================== */
-
-.project-card:nth-child(1)
-.project-images {
-
-grid-template-columns:
-repeat(2, 1fr);
-}
-
-.project-card:nth-child(1)
-.project-images img {
-
-height: 180px;
-}
-
-
-/* =====================================
-MARKETING
-===================================== */
-
-.project-card:nth-child(2)
-.project-images {
-
-grid-template-columns:
-repeat(2, 1fr);
-}
-
-.project-card:nth-child(2)
-.project-images img {
-
-height: 180px;
-
-object-fit: cover;
-}
-
-
-/* =====================================
-CREATIVE PROJECTS
-===================================== */
-
-.project-card:nth-child(3)
-.project-images {
-
-grid-template-columns:
-repeat(2, 1fr);
-
-overflow: hidden;
-}
-
-
-/* =====================================
-DIGITAL CREATIVE IMAGES
-REMOVE BLACK SPACE
-===================================== */
-
-.project-card:nth-child(3)
-.project-images img:nth-child(1),
-.project-card:nth-child(3)
-.project-images img:nth-child(3) {
-
-height: 180px;
-
-object-fit: cover;
-
-transform: scale(1.28);
-}
-
-
-/* =====================================
-REAL-LIFE CREATIVE IMAGES
-===================================== */
-
-.project-card:nth-child(3)
-.project-images img:nth-child(2),
-.project-card:nth-child(3)
-.project-images img:nth-child(4) {
-
-height: 180px;
-
-object-fit: cover;
-
-transform: none;
-}
-
-
-.price-list li {
-
-font-size: 13px;
-
-padding: 12px 0;
-}
-
-
-.price-list .price {
-
-font-size: 13px;
-}
-
-
-.contact-title {
-
-font-size: 31px;
-}
-
+@media (prefers-reduced-motion: reduce) {
+    .creative-ticker-track { animation: none; }
+    .js-reveal { opacity: 1; transform: none; transition: none; }
+    #backToTop, .service-card, .project-card { transition: none; }
 }
 
 </style>
 </head>
 
-
 <body>
+<div id="scrollProgress" aria-hidden="true"></div>
 
+<!-- NAVIGATION -->
 
-<!-- =====================================
-NAVIGATION
-===================================== -->
+<nav aria-label="Main navigation">
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#creative">My Work</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#contact">Contact Me</a>
 
-<nav>
-
-<a href="#home">Home</a>
-
-<a href="#about">About</a>
-
-<a href="#services">Services</a>
-
-<a href="#creative">My Work</a>
-
-<a href="#pricing">Price List</a>
-
-<a href="#contact">Contact Me</a>
-
+    <button
+        class="theme-toggle"
+        id="themeToggle"
+        type="button"
+        aria-label="Switch website theme"
+        aria-pressed="false"
+    >
+        <span id="themeIcon" aria-hidden="true">☀</span>
+        <span id="themeLabel">Light Mode</span>
+    </button>
 </nav>
 
+<!-- HOME -->
 
-<!-- =====================================
-HOME
-===================================== -->
+<section class="hero" id="home">
+    <div class="hero-content">
 
-<section
-class="hero"
-id="home"
->
+        <!-- Keep this logo file in the existing images folder -->
+        <img
+            src="images/Always creating logo.jpeg"
+            alt="AC Creative — Always Creating logo"
+            class="logo"
+            fetchpriority="high"
+        >
 
-<div class="hero-content">
+        <h1>AC Creative | Always Creating</h1>
 
+        <h2 class="metallic">Always Creating</h2>
 
-<img
+        <p class="tagline">
+            Creative ideas. Bold designs. Endless possibilities.
+        </p>
 
-src="images/Always creating logo.jpeg"
+        <p>
+            From business essentials to bold creative concepts,
+            let's turn your ideas into something worth showing off.
+        </p>
 
-alt="Always Creating Logo"
+        <a href="#creative" class="button">Explore My Work</a>
 
-class="logo"
+    </div>
+</section>
 
->
-
-
-<h2 class="metallic">
-
-Always Creating
-
-</h2>
-
-
-<p>
-
-Creative ideas. Bold designs.
-
-Endless possibilities.
-
-</p>
-
-
-<a
-
-href="#creative"
-
-class="button"
-
->
-
-View My Work
-
-</a>
-
-
+<!-- CREATIVE TICKER: a playful break from the usual long-scroll layout -->
+<div class="creative-ticker" aria-label="Creative services">
+    <div class="creative-ticker-track" aria-hidden="true">
+        <span class="ticker-pink">Ideas with personality</span><span>✳</span>
+        <span class="ticker-blue">Design without limits</span><span>✦</span>
+        <span class="ticker-chrome">Made to stand out</span><span>✳</span>
+        <span class="ticker-pink">Ideas with personality</span><span>✳</span>
+        <span class="ticker-blue">Design without limits</span><span>✦</span>
+        <span class="ticker-chrome">Made to stand out</span><span>✳</span>
+    </div>
 </div>
+
+<!-- SERVICES -->
+
+<section class="services" id="services">
+
+    <span class="section-kicker">What I Can Create</span>
+
+    <h2 class="section-title metallic">Creativity Without the Box</h2>
+
+    <p class="section-intro">
+        Practical designs, bold ideas and creative solutions
+        for businesses and individuals alike.
+    </p>
+
+    <div class="services-grid">
+
+        <article class="service-card">
+            <span class="service-number">01 / BUSINESS</span>
+            <h3>Office &amp; Business</h3>
+            <p>
+                Professional business materials that keep your
+                brand looking polished, organised and consistent.
+            </p>
+            <span class="service-examples">
+                Business cards · Invoices · Letterheads · Presentations
+            </span>
+        </article>
+
+        <article class="service-card">
+            <span class="service-number">02 / MARKETING</span>
+            <h3>Marketing</h3>
+            <p>
+                Promotional designs that give your message personality
+                and help your business get noticed.
+            </p>
+            <span class="service-examples">
+                Flyers · Posters · Social media · Advertisements
+            </span>
+        </article>
+
+        <article class="service-card">
+            <span class="service-number">03 / DIGITAL</span>
+            <h3>Web Design</h3>
+            <p>
+                Custom websites designed to give your business
+                a clear, user-friendly online presence.
+            </p>
+            <span class="service-examples">
+                One-page websites · Multi-page websites · Updates
+            </span>
+        </article>
+
+        <article class="service-card">
+            <span class="service-number">04 / UNEXPECTED</span>
+            <h3>Creative Projects</h3>
+            <p>
+                The wonderfully unusual ideas, custom concepts
+                and personalised designs that deserve to come to life.
+            </p>
+            <span class="service-examples">
+                Custom concepts · Personalised designs · Unique commissions
+            </span>
+        </article>
+
+    </div>
+</section>
+
+<!-- MY WORK -->
+
+<section class="creative" id="creative">
+
+    <span class="section-kicker">Ideas Made Real</span>
+
+    <h2 class="section-title metallic">My Work</h2>
+
+    <p class="creative-note">
+        Not everything fits into one category. Explore the kinds of
+        projects AC Creative can bring to life — from business-ready
+        designs to wonderfully unexpected ideas.
+    </p>
+
+    <div class="portfolio-filters" role="group" aria-label="Filter portfolio projects">
+        <button class="portfolio-filter" type="button" data-filter="all" aria-pressed="true">All Work</button>
+        <button class="portfolio-filter" type="button" data-filter="office" aria-pressed="false">Office &amp; Business</button>
+        <button class="portfolio-filter" type="button" data-filter="marketing" aria-pressed="false">Marketing</button>
+        <button class="portfolio-filter" type="button" data-filter="web" aria-pressed="false">Web Design</button>
+        <button class="portfolio-filter" type="button" data-filter="creative" aria-pressed="false">Creative Projects</button>
+    </div>
+
+    <div class="projects-grid">
+
+        <article class="project-card" data-category="office">
+            <div class="project-mark">01 / Professional</div>
+            <div class="project-placeholder office" aria-label="Temporary portfolio image placeholder for Office and Business">
+                <div class="placeholder-content"><span class="placeholder-icon">▤</span><span class="placeholder-title">Office &amp; Business</span><span class="placeholder-caption">Project image placeholder</span></div>
+            </div>
+            <h3>Office &amp; Business</h3>
+            <p>
+                Clean, practical and personalised business materials
+                that help your brand make a professional impression.
+            </p>
+            <div class="project-tags">
+                <span>Business stationery</span>
+                <span>Documents</span>
+                <span>Presentations</span>
+                <span>Layouts</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="marketing">
+            <div class="project-mark">02 / Stand Out</div>
+            <div class="project-placeholder marketing" aria-label="Temporary portfolio image placeholder for Marketing">
+                <div class="placeholder-content"><span class="placeholder-icon">✳</span><span class="placeholder-title">Marketing</span><span class="placeholder-caption">Project image placeholder</span></div>
+            </div>
+            <h3>Marketing</h3>
+            <p>
+                Promotional concepts designed to grab attention,
+                communicate clearly and give your business personality.
+            </p>
+            <div class="project-tags">
+                <span>Flyers</span>
+                <span>Campaigns</span>
+                <span>Social media</span>
+                <span>Promotions</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="web">
+            <div class="project-mark">03 / Online</div>
+            <div class="project-placeholder web" aria-label="Temporary portfolio image placeholder for Web Design">
+                <div class="placeholder-content"><span class="placeholder-icon">⌘</span><span class="placeholder-title">Web Design</span><span class="placeholder-caption">Website preview placeholder</span></div>
+            </div>
+            <h3>Web Design</h3>
+            <p>
+                Digital spaces designed around your business,
+                your audience and the experience you want to create.
+            </p>
+            <div class="project-tags">
+                <span>Website design</span>
+                <span>Responsive layouts</span>
+                <span>Brand styling</span>
+            </div>
+        </article>
+
+        <article class="project-card" data-category="creative">
+            <div class="project-mark">04 / Anything Goes</div>
+            <div class="project-placeholder creative-art" aria-label="Temporary portfolio image placeholder for Creative Projects">
+                <div class="placeholder-content"><span class="placeholder-icon">✦</span><span class="placeholder-title">Creative Projects</span><span class="placeholder-caption">Project image placeholder</span></div>
+            </div>
+            <h3>Creative Projects</h3>
+            <p>
+                Custom cards, personalised designs, unusual concepts
+                and creative experiments. If you have an idea,
+                let's talk about making it happen.
+            </p>
+            <div class="project-tags">
+                <span>Custom concepts</span>
+                <span>Personalised designs</span>
+                <span>One of a kind</span>
+            </div>
+        </article>
+
+    </div>
+
+    <div class="pricing-cta">
+        <p>Found your kind of creativity?</p>
+        <a href="#contact" class="button">Let's Talk About Your Idea</a>
+    </div>
 
 </section>
 
+<!-- PRICING -->
 
-<!-- =====================================
-ABOUT
-===================================== -->
+<section class="pricing" id="pricing">
 
-<section
+    <span class="section-kicker">Clear Prices, Creative Possibilities</span>
 
-class="about"
+    <h2 class="section-title metallic">Pricing</h2>
 
-id="about"
+    <p class="pricing-intro">
+        No guessing games. Explore the packages, see what's included
+        and get in touch for a quote tailored to your project.
+    </p>
 
->
+    <!-- WEBSITE PACKAGES -->
 
+    <h3 class="pricing-subtitle metallic">Website Design Packages</h3>
 
-<h2 class="section-title metallic">
+    <div class="package-grid">
 
-About AC Creative
+        <article class="price-card">
+            <h3>Essential</h3>
+            <p class="package-label">One-page website</p>
+            <p class="amount">R1,200</p>
 
-</h2>
+            <ul class="feature-list">
+                <li>One custom-designed page</li>
+                <li>Mobile-friendly layout</li>
+                <li>Business information and contact details</li>
+                <li>WhatsApp or email contact link</li>
+                <li>Basic testing before delivery</li>
+                <li>3 revisions within the agreed scope</li>
+            </ul>
 
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27m%20interested%20in%20the%20Essential%20Website%20package."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Enquire About Essential</a>
+        </article>
 
-<div class="about-box">
+        <article class="price-card">
+            <h3>Professional</h3>
+            <p class="package-label">Up to 3 pages</p>
+            <p class="amount">R2,800</p>
 
+            <ul class="feature-list">
+                <li>Everything in Essential</li>
+                <li>Up to 3 custom-designed pages</li>
+                <li>Separate sections for key business information</li>
+                <li>Consistent branding throughout</li>
+                <li>Mobile and desktop testing</li>
+                <li>3 revisions within the agreed scope</li>
+            </ul>
 
-<p>
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27m%20interested%20in%20the%20Professional%20Website%20package."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Enquire About Professional</a>
+        </article>
 
-AC Creative is all about turning ideas into
+        <article class="price-card">
+            <h3>Premium</h3>
+            <p class="package-label">Up to 5 pages</p>
+            <p class="amount">R4,000</p>
 
-something useful, visually appealing and memorable.
+            <ul class="feature-list">
+                <li>Everything in Professional</li>
+                <li>Up to 5 custom-designed pages</li>
+                <li>Expanded service and portfolio sections</li>
+                <li>More customised design details</li>
+                <li>Responsive testing and final refinements</li>
+                <li>3 revisions within the agreed scope</li>
+            </ul>
 
-</p>
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27m%20interested%20in%20the%20Premium%20Website%20package."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Enquire About Premium</a>
+        </article>
 
+    </div>
 
-<p>
+    <!-- MARKETING PACKAGES -->
 
-From professional designs and digital content
+    <h3 class="pricing-subtitle metallic">Social Media Packages</h3>
 
-to fun and completely random creative projects,
+    <div class="package-grid">
 
-there's always something being created.
+        <article class="price-card">
+            <h3>Starter Set</h3>
+            <p class="package-label">5 social media graphics</p>
+            <p class="amount">R500</p>
 
-</p>
+            <ul class="feature-list">
+                <li>5 custom-designed graphics</li>
+                <li>A consistent visual direction</li>
+                <li>Suitable for your chosen social platform</li>
+                <li>3 revisions within the agreed project scope</li>
+            </ul>
 
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27m%20interested%20in%20the%20Starter%20Set."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Choose Starter</a>
+        </article>
 
-</div>
+        <article class="price-card">
+            <h3>Business Set</h3>
+            <p class="package-label">10 social media graphics</p>
+            <p class="amount">R900</p>
+
+            <ul class="feature-list">
+                <li>10 custom-designed graphics</li>
+                <li>A consistent visual direction</li>
+                <li>Suitable for your chosen social platform</li>
+                <li>3 revisions within the agreed project scope</li>
+            </ul>
+
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27m%20interested%20in%20the%20Business%20Set."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Choose Business Set</a>
+        </article>
+
+        <article class="price-card">
+            <h3>Monthly Creative</h3>
+            <p class="package-label">Made around your needs</p>
+            <p class="amount">Custom Quote
+                <small>Pricing depends on your requirements</small>
+            </p>
+
+            <ul class="feature-list">
+                <li>Tailored monthly design scope</li>
+                <li>Graphics, flyers or promotional designs</li>
+                <li>Content mix agreed with you</li>
+                <li>Clear pricing before work begins</li>
+            </ul>
+
+            <a
+                class="button"
+                href="https://wa.me/27603656758?text=Hi%20AC%20Creative%2C%20I%27d%20like%20a%20custom%20monthly%20creative%20package."
+                target="_blank"
+                rel="noopener noreferrer"
+            >Build My Package</a>
+        </article>
+
+    </div>
+
+    <!-- INDIVIDUAL SERVICES -->
+
+    <h3 class="pricing-subtitle metallic">Individual Services</h3>
+
+    <div class="individual-grid">
+
+        <article class="individual-card">
+            <h3>Website Services</h3>
+
+            <ul class="price-list">
+                <li>
+                    <span>One-page website</span>
+                    <span class="price">R1,200</span>
+                </li>
+                <li>
+                    <span>3-page website</span>
+                    <span class="price">R2,800</span>
+                </li>
+                <li>
+                    <span>5-page website</span>
+                    <span class="price">R4,000</span>
+                </li>
+                <li>
+                    <span>Additional page</span>
+                    <span class="price">R500</span>
+                </li>
+                <li>
+                    <span>Website updates</span>
+                    <span class="price">From R200</span>
+                </li>
+                <li>
+                    <span>Monthly maintenance</span>
+                    <span class="price">From R300</span>
+                </li>
+            </ul>
+        </article>
+
+        <article class="individual-card">
+            <h3>Graphic Design</h3>
+
+            <ul class="price-list">
+                <li>
+                    <span>Flyer / poster</span>
+                    <span class="price">R180–R250</span>
+                </li>
+                <li>
+                    <span>Social media graphic</span>
+                    <span class="price">R150</span>
+                </li>
+                <li>
+                    <span>Business card design</span>
+                    <span class="price">R250</span>
+                </li>
+                <li>
+                    <span>Menu design</span>
+                    <span class="price">R350</span>
+                </li>
+                <li>
+                    <span>Invitation</span>
+                    <span class="price">R180</span>
+                </li>
+                <li>
+                    <span>Certificate</span>
+                    <span class="price">R180</span>
+                </li>
+                <li>
+                    <span>Simple logo</span>
+                    <span class="price">R500</span>
+                </li>
+                <li>
+                    <span>Detailed logo design</span>
+                    <span class="price">R800–R1,200</span>
+                </li>
+            </ul>
+        </article>
+
+        <article class="individual-card">
+            <h3>Marketing</h3>
+
+            <ul class="price-list">
+                <li>
+                    <span>Single social media graphic</span>
+                    <span class="price">R150</span>
+                </li>
+                <li>
+                    <span>5-graphic Starter Set</span>
+                    <span class="price">R500</span>
+                </li>
+                <li>
+                    <span>10-graphic Business Set</span>
+                    <span class="price">R900</span>
+                </li>
+                <li>
+                    <span>Custom campaign artwork</span>
+                    <span class="price">Quote</span>
+                </li>
+                <li>
+                    <span>Monthly creative package</span>
+                    <span class="price">Quote</span>
+                </li>
+            </ul>
+        </article>
+
+        <article class="individual-card">
+            <h3>Office &amp; Creative Projects</h3>
+
+            <ul class="price-list">
+                <li>
+                    <span>Simple office / business design</span>
+                    <span class="price">From R150</span>
+                </li>
+                <li>
+                    <span>Multi-page documents</span>
+                    <span class="price">Quote</span>
+                </li>
+                <li>
+                    <span>Presentations and layouts</span>
+                    <span class="price">Quote</span>
+                </li>
+                <li>
+                    <span>Custom creative concepts</span>
+                    <span class="price">Quote</span>
+                </li>
+                <li>
+                    <span>Personalised projects</span>
+                    <span class="price">Quote</span>
+                </li>
+            </ul>
+        </article>
+
+    </div>
+
+    <p class="pricing-note">
+        Prices are in South African Rand (ZAR). Flyer and poster prices
+        depend on the design requirements. Custom and complex projects
+        are quoted individually. Printing costs depend on the printer,
+        materials, quantity and production method. Domain registration,
+        hosting and paid third-party services are separate unless
+        specifically included in your quotation.
+    </p>
+
+    <!-- PAYMENT AND REVISION TERMS -->
+
+    <div class="terms">
+        <h3 class="metallic">A Few Things to Know</h3>
+
+        <div class="terms-grid">
+
+            <p class="term">
+                <strong>50% deposit:</strong>
+                A deposit is required before work begins.
+            </p>
+
+            <p class="term">
+                <strong>Final payment:</strong>
+                The remaining 50% is due before final files or website
+                handover.
+            </p>
+
+            <p class="term">
+                <strong>3 revisions:</strong>
+                Three revision rounds are included within the agreed
+                project scope.
+            </p>
+
+            <p class="term">
+                <strong>Extra changes:</strong>
+                New concepts or substantial changes outside the agreed
+                scope may cost extra.
+            </p>
+
+            <p class="term">
+                <strong>Printing:</strong>
+                Printing is quoted separately according to the
+                requirements.
+            </p>
+
+            <p class="term">
+                <strong>Custom work:</strong>
+                A quotation will be provided before custom work begins.
+            </p>
+
+        </div>
+    </div>
+
+    <div class="pricing-cta">
+        <p>Have an idea that doesn't fit a package?</p>
+        <a href="#contact" class="button">Let's Create Something</a>
+    </div>
 
 </section>
 
+<!-- CONTACT -->
 
-<!-- =====================================
-WHAT I CAN CREATE
-===================================== -->
+<section class="contact" id="contact">
 
-<section id="services">
+    <span class="section-kicker">Your Idea Starts Here</span>
 
+    <h2 class="contact-title metallic">Let's Create Something</h2>
 
-<h2 class="section-title metallic">
+    <p class="section-intro">
+        Got a plan, a question or a wonderfully random idea?
+        Let's talk about it.
+    </p>
 
-What I Can Create
+    <div class="contact-box">
 
-</h2>
+        <p>
+            Tell me what you're thinking, and let's work out
+            the next step together.
+        </p>
 
+        <div class="contact-links">
 
-<p class="section-intro">
+            <a
+                class="contact-link"
+                href="https://wa.me/27603656758"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Contact AC Creative on WhatsApp"
+            >
+                WhatsApp: +27 60 365 6758
+            </a>
 
-Creative solutions for business, marketing
+            <a
+                class="contact-link"
+                href="mailto:ac.always.creative@gmail.com"
+                aria-label="Email AC Creative"
+            >
+                ac.always.creative@gmail.com
+            </a>
 
-and everything in between.
+        </div>
 
-</p>
-
-
-<div class="services-grid">
-
-
-<!-- OFFICE & BUSINESS -->
-
-<div class="service-card">
-
-
-<h3 class="metallic">
-
-Office & Business
-
-</h3>
-
-
-<p>
-
-Professional business cards, documents,
-
-presentations, layouts and office designs
-
-that keep things polished and practical.
-
-</p>
-
-
-</div>
-
-
-<!-- MARKETING -->
-
-<div class="service-card">
-
-
-<h3 class="metallic">
-
-Marketing
-
-</h3>
-
-
-<p>
-
-Promotional graphics, advertisements and
-
-visual concepts designed to catch attention
-
-and communicate the message.
-
-</p>
-
-
-</div>
-
-
-<!-- CREATIVE PROJECTS -->
-
-<div class="service-card">
-
-
-<h3 class="metallic">
-
-Creative Projects
-
-</h3>
-
-
-<p>
-
-Custom concepts, experimental designs
-
-and those wonderfully random ideas that
-
-deserve to become something real.
-
-</p>
-
-
-</div>
-
-
-</div>
+    </div>
 
 </section>
 
-
-<!-- =====================================
-MY WORK
-===================================== -->
-
-<section
-
-class="creative"
-
-id="creative"
-
->
-
-
-<h2 class="section-title metallic">
-
-My Work
-
-</h2>
-
-
-<p class="creative-note">
-
-We don't just create for the office.
-
-Sometimes creativity means taking an idea,
-
-having a little fun with it and actually
-
-bringing it to life.
-
-</p>
-
-
-<div class="projects-grid">
-
-
-<!-- =================================
-OFFICE / BUSINESS
-================================== -->
-
-<div class="project-card">
-
-
-<div class="project-images">
-
-
-<img
-
-src="images/1000294097.png"
-
-alt="Business project"
-
->
-
-
-<img
-
-src="images/1000294099.png"
-
-alt="Business project"
-
->
-
-
-<img
-
-src="images/1000294879.png"
-
-alt="Business project"
-
->
-
-
-<img
-
-src="images/1000294880.jpg"
-
-alt="Business project"
-
->
-
-
-</div>
-
-
-<div class="project-info">
-
-
-<h3 class="metallic">
-
-Office & Business
-
-</h3>
-
-
-<p>
-
-Business cards, office designs,
-
-professional documents and more.
-
-</p>
-
-
-</div>
-
-</div>
-
-
-<!-- =================================
-MARKETING
-================================== -->
-
-<div class="project-card">
-
-
-<div class="project-images">
-
-
-<img
-
-src="images/1000293944.jpg"
-
-alt="Marketing project"
-
->
-
-
-<img
-
-src="images/1000293945.jpg"
-
-alt="Marketing project"
-
->
-
-
-<img
-
-src="images/1000293946.jpg"
-
-alt="Marketing project"
-
->
-
-
-<img
-
-src="images/1000293947.jpg"
-
-alt="Marketing project"
-
->
-
-
-</div>
-
-
-<div class="project-info">
-
-
-<h3 class="metallic">
-
-Marketing
-
-</h3>
-
-
-<p>
-
-Promotional designs and advertisements
-
-created to make people stop and look.
-
-</p>
-
-
-</div>
-
-</div>
-
-
-<!-- =================================
-CREATIVE PROJECTS
-================================== -->
-
-<div class="project-card">
-
-
-<div class="project-images">
-
-
-<img
-
-src="images/1000293977.jpg"
-
-alt="Digital creative design"
-
->
-
-
-<img
-
-src="images/1000293975.jpg"
-
-alt="Client holding creative card"
-
->
-
-
-<img
-
-src="images/1000293976.jpg"
-
-alt="Digital creative design"
-
->
-
-
-<img
-
-src="images/1000293974.jpg"
-
-alt="Client holding creative card"
-
->
-
-
-</div>
-
-
-<div class="project-info">
-
-
-<h3 class="metallic">
-
-Creative Projects
-
-</h3>
-
-
-<p>
-
-Custom cards, character concepts,
-
-physical creations and ideas brought
-
-to life.
-
-</p>
-
-
-</div>
-
-</div>
-
-
-</div>
-
-</section>
-
-
-<!-- =====================================
-PRICE LIST
-===================================== -->
-
-<section
-
-class="pricing"
-
-id="pricing"
-
->
-
-
-<h2 class="section-title metallic">
-
-Price List
-
-</h2>
-
-
-<p class="pricing-intro">
-
-Transparent pricing so you know what to expect.
-
-No guessing. No awkward "how much?" messages.
-
-Just choose what you need and let's create.
-
-</p>
-
-
-<div class="pricing-grid">
-
-
-<!-- =================================
-WEBSITE DESIGN
-================================== -->
-
-<div class="price-card">
-
-
-<h3 class="metallic">
-
-Website Design
-
-</h3>
-
-
-<ul class="price-list">
-
-
-<li>
-
-<span>One-Page Website</span>
-
-<span class="price">R1,000</span>
-
-</li>
-
-
-<li>
-
-<span>3-Page Website</span>
-
-<span class="price">R2,500</span>
-
-</li>
-
-
-<li>
-
-<span>5-Page Website</span>
-
-<span class="price">R3,500</span>
-
-</li>
-
-
-<li>
-
-<span>Additional Page</span>
-
-<span class="price">R500</span>
-
-</li>
-
-
-<li>
-
-<span>Website Updates</span>
-
-<span class="price">R150</span>
-
-</li>
-
-
-<li>
-
-<span>Monthly Maintenance</span>
-
-<span class="price">R250/month</span>
-
-</li>
-
-
-</ul>
-
-</div>
-
-
-<!-- =================================
-GRAPHIC DESIGN
-================================== -->
-
-<div class="price-card">
-
-
-<h3 class="metallic">
-
-Graphic Design
-
-</h3>
-
-
-<ul class="price-list">
-
-
-<li>
-
-<span>Flyer</span>
-
-<span class="price">R150</span>
-
-</li>
-
-
-<li>
-
-<span>Social Media Graphic</span>
-
-<span class="price">R150</span>
-
-</li>
-
-
-<li>
-
-<span>Business Card Design</span>
-
-<span class="price">R200</span>
-
-</li>
-
-
-<li>
-
-<span>Menu</span>
-
-<span class="price">R300</span>
-
-</li>
-
-
-<li>
-
-<span>Invitation</span>
-
-<span class="price">R150</span>
-
-</li>
-
-
-<li>
-
-<span>Certificate</span>
-
-<span class="price">R150</span>
-
-</li>
-
-
-<li>
-
-<span>Simple Logo</span>
-
-<span class="price">R300</span>
-
-</li>
-
-
-</ul>
-
-</div>
-
-
-</div>
-
-
-<p class="pricing-note">
-
-Prices are starting prices for the services listed above.
-
-Custom or more complex projects may be quoted separately.
-
-</p>
-
-
-<div class="pricing-cta">
-
-
-<p>
-
-Have something different in mind?
-
-</p>
-
-
-<a
-
-href="#contact"
-
-class="button"
-
->
-
-Let's Create
-
-</a>
-
-
-</div>
-
-
-</section>
-
-
-<!-- =====================================
-CONTACT
-===================================== -->
-
-<section
-
-class="contact"
-
-id="contact"
-
->
-
-
-<h2 class="contact-title metallic">
-
-Let's Create Something ✦
-
-</h2>
-
-
-<p class="section-intro">
-
-Have an idea? Let's turn it into something real.
-
-</p>
-
-
-<div class="contact-box">
-
-
-<p>
-
-Whether it's professional, creative,
-
-completely random or somewhere in between.
-
-</p>
-
-
-<a
-
-href="mailto:ac.always.creative@gmail.com"
-
-class="email"
-
->
-
-ac.always.creative@gmail.com
-
-</a>
-
-
-<br><br>
-
-
-<a
-
-href="https://wa.me/27603656758"
-
-class="email"
-
-target="_blank"
-
->
-
-WhatsApp: +27 60 365 6758
-
-</a>
-
-
-</div>
-
-</section>
-
-
-<!-- =====================================
-FOOTER
-===================================== -->
+<!-- FOOTER -->
+<button id="backToTop" type="button" aria-label="Back to top">↑</button>
 
 <footer>
-
-© 2026 AC Creative · Always Creating
-
+    © <span id="year">2026</span> <span>AC Creative</span>
+    · Always Creating
 </footer>
 
-
 <script>
+/* ========================================
+   THEME SWITCHER
+======================================== */
 
-window.addEventListener("load", function () {
+(function () {
+    const root = document.documentElement;
+    const toggle = document.getElementById("themeToggle");
+    const label = document.getElementById("themeLabel");
+    const icon = document.getElementById("themeIcon");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
 
-window.scrollTo(0, 0);
+    function updateTheme(theme) {
+        const isLight = theme === "light";
 
-});
+        root.setAttribute("data-theme", theme);
 
+        label.textContent = isLight ? "Dark Mode" : "Light Mode";
+        icon.textContent = isLight ? "☾" : "☀";
+
+        toggle.setAttribute("aria-pressed", String(isLight));
+        toggle.setAttribute(
+            "aria-label",
+            isLight ? "Switch to dark mode" : "Switch to light mode"
+        );
+
+        themeColor.setAttribute(
+            "content",
+            isLight ? "#f7f8fc" : "#111318"
+        );
+    }
+
+    let savedTheme = null;
+
+    try {
+        savedTheme = localStorage.getItem("ac-creative-theme");
+    } catch (error) {
+        // The site still works if browser storage is unavailable.
+    }
+
+    updateTheme(savedTheme === "light" ? "light" : "dark");
+
+    toggle.addEventListener("click", function () {
+        const currentTheme = root.getAttribute("data-theme");
+        const nextTheme = currentTheme === "dark" ? "light" : "dark";
+
+        updateTheme(nextTheme);
+
+        try {
+            localStorage.setItem("ac-creative-theme", nextTheme);
+        } catch (error) {
+            // Theme switching still works for the current visit.
+        }
+    });
+})();
+
+/* ========================================
+   PORTFOLIO CATEGORY FILTERS
+======================================== */
+
+(function () {
+    const filterButtons = document.querySelectorAll(".portfolio-filter");
+    const projectCards = document.querySelectorAll(".project-card[data-category]");
+
+    filterButtons.forEach(function (button) {
+        button.addEventListener("click", function () {
+            const selectedCategory = button.dataset.filter;
+
+            filterButtons.forEach(function (item) {
+                item.setAttribute("aria-pressed", String(item === button));
+            });
+
+            projectCards.forEach(function (card) {
+                const matches = selectedCategory === "all" || card.dataset.category === selectedCategory;
+                card.hidden = !matches;
+            });
+        });
+    });
+})();
+
+
+/* ========================================
+   INTERACTIVE STUDIO EXTRAS
+======================================== */
+(function () {
+    const progress = document.getElementById("scrollProgress");
+    const backToTop = document.getElementById("backToTop");
+    const revealTargets = document.querySelectorAll(
+        ".service-card, .project-card, .individual-card, .about-content, .contact-box"
+    );
+
+    function updateScrollUI() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percentage = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        if (progress) progress.style.width = percentage + "%";
+        if (backToTop) backToTop.classList.toggle("is-visible", window.scrollY > 500);
+    }
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    window.addEventListener("resize", updateScrollUI);
+    updateScrollUI();
+
+    if (backToTop) {
+        backToTop.addEventListener("click", function () {
+            window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+        });
+    }
+
+    if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        revealTargets.forEach(function (item) { item.classList.add("js-reveal"); });
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.12 });
+        revealTargets.forEach(function (item) { observer.observe(item); });
+    }
+})();
+
+/* ========================================
+   FOOTER YEAR
+======================================== */
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
 </script>
-
 
 </body>
 </html>
